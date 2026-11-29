@@ -957,7 +957,79 @@ async function uploadNewsImage(file){
   if(!result.secure_url)throw new Error('Cloudinary لم يرجع رابط الصورة.');
   return {imageUrl:result.secure_url,imagePublicId:result.public_id||''};
 }
-async function publishNewsArticle(){if(!isAdmin)return;const title=document.getElementById('newsTitle')?.value.trim(),category=document.getElementById('newsCategory')?.value||'general',excerpt=document.getElementById('newsExcerpt')?.value.trim()||'',body=document.getElementById('newsBody')?.value.trim(),file=document.getElementById('newsImage')?.files?.[0];if(!title||!body)return alert('كتب عنوان المقال ونصه أولاً.');const existingArticle=articles.find(x=>x.id===articleEditingId);if(!file&&!existingArticle?.imageUrl)return alert('اختار صورة للمقال قبل النشر.');if(file&&(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024))return alert('اختار صورة JPG أو PNG أو WEBP، ويكون الحجم أقل من 5MB.');const btn=document.getElementById('publishNewsBtn');if(btn){btn.disabled=true;btn.textContent='جاري النشر...';}try{let old=articles.find(x=>x.id===articleEditingId),imageUrl=old?.imageUrl||'',imagePublicId=old?.imagePublicId||'';if(file){const uploaded=await uploadNewsImage(file);imageUrl=uploaded.imageUrl;imagePublicId=uploaded.imagePublicId;}if(!imageUrl)throw new Error('الصورة غير موجودة.');const id=articleEditingId||('NEWS_'+Date.now()),article={id,title,category,excerpt,body,imageUrl,imagePublicId,published:true,publishedAt:old?.publishedAt||Date.now(),updatedAt:Date.now()};await cloud.collection('articles').doc(id).set(article);articles=[article,...articles.filter(x=>x.id!==id)].sort((a,b)=>b.publishedAt-a.publishedAt);articleEditingId='';alert('تم حفظ المقال بنجاح.');render();}catch(e){alert('تعذر نشر المقال: '+(e.message||e)+'\nتأكد من إعدادات Cloudinary وFirestore Rules.');if(btn){btn.disabled=false;btn.textContent='إعادة المحاولة';}}}
+async function notifyPlayersAboutAnnouncement(article){
+  const profilesSnap=await cloud.collection('playerProfiles').get();
+  const playerDocs=profilesSnap.docs;
+  let sent=0;
+  for(let start=0;start<playerDocs.length;start+=400){
+    const batch=cloud.batch();
+    const chunk=playerDocs.slice(start,start+400);
+    chunk.forEach(profileDoc=>{
+      const notificationRef=cloud.collection('userNotifications')
+        .doc(profileDoc.id).collection('items').doc();
+      batch.set(notificationRef,{
+        title:'إعلان رسمي جديد من NOVA CHAMPIONS',
+        body:String(article.excerpt||article.title||'تم نشر إعلان رسمي جديد.').slice(0,300),
+        read:false,
+        createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+        page:'news',
+        type:'announcement',
+        articleId:String(article.id)
+      });
+    });
+    await batch.commit();
+    sent+=chunk.length;
+  }
+  return sent;
+}
+async function publishNewsArticle(){
+  if(!isAdmin)return;
+  const title=document.getElementById('newsTitle')?.value.trim(),
+    category=document.getElementById('newsCategory')?.value||'general',
+    excerpt=document.getElementById('newsExcerpt')?.value.trim()||'',
+    body=document.getElementById('newsBody')?.value.trim(),
+    file=document.getElementById('newsImage')?.files?.[0];
+  if(!title||!body)return alert('كتب عنوان المقال ونصه أولاً.');
+  const existingArticle=articles.find(x=>x.id===articleEditingId);
+  if(!file&&!existingArticle?.imageUrl)return alert('اختار صورة للمقال قبل النشر.');
+  if(file&&(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024))return alert('اختار صورة JPG أو PNG أو WEBP، ويكون الحجم أقل من 5MB.');
+  const btn=document.getElementById('publishNewsBtn');
+  if(btn){btn.disabled=true;btn.textContent='جاري النشر...';}
+  try{
+    const old=articles.find(x=>x.id===articleEditingId),
+      isNewArticle=!old,
+      imageUrl=old?.imageUrl||'',
+      imagePublicId=old?.imagePublicId||'';
+    let finalImageUrl=imageUrl,finalImagePublicId=imagePublicId;
+    if(file){
+      const uploaded=await uploadNewsImage(file);
+      finalImageUrl=uploaded.imageUrl;
+      finalImagePublicId=uploaded.imagePublicId;
+    }
+    if(!finalImageUrl)throw new Error('الصورة غير موجودة.');
+    const id=articleEditingId||('NEWS_'+Date.now()),
+      article={id,title,category,excerpt,body,imageUrl:finalImageUrl,imagePublicId:finalImagePublicId,published:true,publishedAt:old?.publishedAt||Date.now(),updatedAt:Date.now()};
+    await cloud.collection('articles').doc(id).set(article);
+    articles=[article,...articles.filter(x=>x.id!==id)].sort((a,b)=>b.publishedAt-a.publishedAt);
+    articleEditingId='';
+    let notificationMessage='تم حفظ المقال بنجاح.';
+    if(isNewArticle&&category==='announcements'){
+      try{
+        const sent=await notifyPlayersAboutAnnouncement(article);
+        notificationMessage+=`
+وتم إرسال الإشعار إلى ${sent} لاعب.`;
+      }catch(notificationError){
+        console.error('Announcement notifications failed:',notificationError);
+        notificationMessage+='\nتم نشر الإعلان، ولكن تعذر إرسال الإشعارات. تحقق من صلاحيات Firestore.';
+      }
+    }
+    alert(notificationMessage);
+    render();
+  }catch(e){
+    alert('تعذر نشر المقال: '+(e.message||e)+'\nتأكد من إعدادات Cloudinary وFirestore Rules.');
+    if(btn){btn.disabled=false;btn.textContent='إعادة المحاولة';}
+  }
+}
 async function deleteNewsArticle(id){if(!isAdmin||!confirm('واش متأكد بغيتي تحذف هاد المقال؟'))return;try{await cloud.collection('articles').doc(id).delete();articles=articles.filter(x=>x.id!==id);if(openedArticleId===id)openedArticleId='';render()}catch(e){alert('تعذر حذف المقال: '+(e.message||e))}}
 
 
