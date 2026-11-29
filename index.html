@@ -548,11 +548,15 @@ let adminMatchLeague="";
 let adminMatchRound="";
 let adminMatchLeg="home";
 let siteMenuOpen=false;
+function novaChatUnreadCount(){
+  if(!currentUser||currentUser.isAnonymous)return 0;
+  return novaChatConversations.reduce((sum,c)=>sum+Number(c.unreadCounts?.[currentUser.uid]||0),0);
+}
 function nav(){
   document.body.classList.toggle("nova-chat-mode",page==="chat");
   document.documentElement.lang=lang;document.documentElement.dir=dir();
   const pages=["home","news","predictions","chat","notifications","leagues","matches","player","live","table","admin"];
-  const labels=pages.map(p=>`<button class="${page===p?'active':''}" onclick="go('${p}')">${p==="chat"?"NOVA CHAT":t(p)}${p==="notifications"&&notificationUnreadCount()?` <span class="nova-nav-notification-badge">${notificationUnreadCount()}</span>`:""}</button>`).join("");
+  const labels=pages.map(p=>`<button class="${page===p?'active':''}" onclick="go('${p}')">${p==="chat"?"NOVA CHAT":t(p)}${p==="chat"&&novaChatUnreadCount()?` <span class="nova-nav-notification-badge">${novaChatUnreadCount()>99?"99+":novaChatUnreadCount()}</span>`:""}${p==="notifications"&&notificationUnreadCount()?` <span class="nova-nav-notification-badge">${notificationUnreadCount()}</span>`:""}</button>`).join("");
   document.getElementById("nav").innerHTML=`<div class="site-menu-bar"><button class="site-menu-toggle" type="button" aria-expanded="${siteMenuOpen}" onclick="toggleSiteMenu()">☰ <span>القائمة</span></button><span class="site-current-page">${page==="chat"?"NOVA CHAT":t(page)}</span></div><div class="site-menu-panel ${siteMenuOpen?'open':''}">${labels}<select style="width:auto;margin:0" onchange="setLang(this.value)"><option value="ar" ${lang==="ar"?"selected":""}>العربية</option><option value="fr" ${lang==="fr"?"selected":""}>Français</option><option value="en" ${lang==="en"?"selected":""}>English</option></select></div>`;
 }
 function toggleSiteMenu(){siteMenuOpen=!siteMenuOpen;nav()}
@@ -1345,6 +1349,7 @@ function subscribeNovaChatConversations(){
     }));
     const opened=novaChatConversations.find(c=>c.id===novaChatOpenId);
     if(opened&&Number(opened.unreadCounts?.[currentUser.uid]||0)>0)markNovaChatRead(opened.id);
+    nav();
     renderNovaChatIntoApp();
     if(page==="notifications")render();
   },err=>{novaChatMessageError="تعذر تحميل المحادثات: "+(err.message||err);renderNovaChatIntoApp();});
