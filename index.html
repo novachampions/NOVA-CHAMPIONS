@@ -465,7 +465,7 @@ let cloudReady = false;
 let syncError = "";
 let adminCheck = {state:"not_checked", uid:"", path:"admins/—", exists:null, role:"—", error:""};
 let unsubLeagues = null, unsubMatches = null, unsubTeams = null, unsubArticles = null, unsubPredictions = null, legacyMigrationRunning = false;
-let unsubUserNotifications=null, userNotifications=[], userNotificationsError="";
+let unsubUserNotifications=null, userNotifications=[], chatNotifications=[], userNotificationsError="";
 let articles=[], predictions=[], articleEditingId="", openedArticleId="";
 const cloudinaryConfig={cloudName:"qkkji4xm",uploadPreset:"nova_news"};
 const words={
@@ -503,9 +503,15 @@ function startCloudSync(){
   unsubPredictions=cloud.collection("predictions").onSnapshot(snap=>{predictions=snap.docs.map(d=>({...d.data(),id:d.id}));render();},e=>{syncError=e.message;render();});
 }
 auth.onAuthStateChanged(async user=>{
+  stopNovaChatListeners();
+  novaChatConversations=[];novaChatMessages=[];chatNotifications=[];novaChatOpenId="";novaChatCurrentPeer=null;
   currentUser=user; isAdmin=false;
   syncNovaPresence(user);
   subscribeUserNotifications();
+  if(user&&!user.isAnonymous){
+    subscribeNovaChatConversations();
+    loadNovaChatPlayers();
+  }
   if(user){
     adminCheck={state:"checking",uid:user.uid,path:"admins/"+user.uid,exists:null,role:"—",error:""};
     render();
@@ -1068,22 +1074,35 @@ function notificationDate(value){
   try{return new Date(ms).toLocaleString(lang==="ar"?"ar-MA":lang==="fr"?"fr-FR":"en-GB",{dateStyle:"medium",timeStyle:"short"});}
   catch(e){return new Date(ms).toLocaleString();}
 }
+function allUserNotifications(){
+  return [...userNotifications,...chatNotifications].sort((a,b)=>notificationMillis(b.createdAt)-notificationMillis(a.createdAt));
+}
 function notificationUnreadCount(){
-  return userNotifications.filter(n=>n.read!==true&&n.isRead!==true).length;
+  return allUserNotifications().filter(n=>n.read!==true&&n.isRead!==true).length;
 }
 function openUserNotification(id){
-  const n=userNotifications.find(x=>x.id===id);
+  const n=allUserNotifications().find(x=>x.id===id);
   if(!n)return;
   const target=String(n.targetPage||n.page||"").trim();
   const allowed=["home","news","predictions","chat","leagues","matches","player","live","table","admin","teamProfile"];
   if(target==="chat"){
-    novaChatOpenId=String(n.conversationId||n.targetId||"");
+    const conversationId=String(n.conversationId||n.targetId||"");
+    const conversation=novaChatConversations.find(c=>c.id===conversationId);
+    novaChatOpenId=conversationId;
     novaChatTab="messages";
+    if(conversation){
+      const peer=novaChatPlayers.find(x=>x.id===conversation.peerUid);
+      novaChatCurrentPeer={id:conversation.peerUid,name:peer?.name||conversation.peerName||"لاعب NOVA",initials:peer?.initials||novaChatInitials(peer?.name||conversation.peerName)};
+    }
   }
   if(allowed.includes(target)){
     page=target;
     siteMenuOpen=false;
     render();
+    if(target==="chat"&&n.conversationId){
+      const conversation=novaChatConversations.find(c=>c.id===String(n.conversationId));
+      if(conversation)openNovaChat(conversation.id,conversation.peerUid);
+    }
   }
 }
 function renderUserNotifications(){
@@ -1091,7 +1110,8 @@ function renderUserNotifications(){
     return `<section class="nova-notifications"><div class="nova-notifications-head"><div><h2>🔔 ${t("notifications")}</h2><p class="muted">خاصك تدخل بحساب لاعب باش تشوف الإشعارات ديالك.</p></div></div><button class="btn primary" onclick="go('player')">تسجيل الدخول</button></section>`;
   }
   const unread=notificationUnreadCount();
-  const list=userNotifications.map(n=>{
+  const notifications=allUserNotifications();
+  const list=notifications.map(n=>{
     const title=String(n.title||n.heading||n.typeLabel||"إشعار NOVA");
     const body=String(n.body||n.message||n.text||n.description||"");
     const isUnread=n.read!==true&&n.isRead!==true;
@@ -1104,8 +1124,8 @@ function renderUserNotifications(){
   }).join("");
   return `<section class="nova-notifications">
     <div class="nova-notifications-head"><div><h2>🔔 ${t("notifications")}</h2><p class="muted">الإشعارات الخاصة بحسابك محفوظة هنا.</p></div><span class="nova-notification-count">${unread} غير مقروء</span></div>
-    ${userNotificationsError?`<div class="nova-notification-empty">تعذر تحميل الإشعارات: ${esc(userNotificationsError)}</div>`:userNotifications.length?list:`<div class="nova-notification-empty">ما عندك حتى إشعار دابا. غادي يبانوا هنا ملي يتوصل حسابك بإشعارات.</div>`}
-    <p class="nova-notification-note">هاد الصفحة كتعرَض الإشعارات فقط. تعليم الإشعار كمقروء وإرسال إشعارات جديدة خاصهم إعداد آمن من جهة الخادم.</p>
+    ${userNotificationsError?`<div class="nova-notification-empty">تعذر تحميل الإشعارات: ${esc(userNotificationsError)}</div>`:notifications.length?list:`<div class="nova-notification-empty">ما عندك حتى إشعار دابا. غادي يبانوا هنا ملي يتوصل حسابك بإشعارات.</div>`}
+    <p class="nova-notification-note">إشعارات الرسائل كتظهر هنا ملي توصلك رسالة جديدة، وكتختفي من غير المقروء ملي تفتح المحادثة.</p>
   </section>`;
 }
 
@@ -1317,9 +1337,16 @@ function subscribeNovaChatConversations(){
   novaChatConversationsUnsub=cloud.collection("conversations").where("members","array-contains",currentUser.uid).onSnapshot(snap=>{
     novaChatConversations=snap.docs.map(doc=>{const data=doc.data()||{};const peerUid=(data.members||[]).find(uid=>uid!==currentUser.uid)||"";return {id:doc.id,...data,peerUid,peerName:novaChatPeerName(peerUid)};})
       .sort((a,b)=>(b.updatedAt?.toMillis?.()||0)-(a.updatedAt?.toMillis?.()||0));
+    chatNotifications=novaChatConversations.filter(c=>Number(c.unreadCounts?.[currentUser.uid]||0)>0&&c.lastMessageId).filter(c=>!(page==="chat"&&novaChatOpenId===c.id)).map(c=>({
+      id:"chat_"+c.id+"_"+c.lastMessageId,
+      title:"رسالة جديدة من "+(novaChatPlayers.find(p=>p.id===c.peerUid)?.name||c.peerName||"لاعب NOVA"),
+      body:String(c.lastMessage||"توصلتي برسالة جديدة"),
+      read:false,createdAt:c.lastMessageAt||c.updatedAt,page:"chat",targetPage:"chat",type:"chat",conversationId:c.id
+    }));
     const opened=novaChatConversations.find(c=>c.id===novaChatOpenId);
     if(opened&&Number(opened.unreadCounts?.[currentUser.uid]||0)>0)markNovaChatRead(opened.id);
     renderNovaChatIntoApp();
+    if(page==="notifications")render();
   },err=>{novaChatMessageError="تعذر تحميل المحادثات: "+(err.message||err);renderNovaChatIntoApp();});
 }
 async function loadNovaChatPlayers(force=false){
