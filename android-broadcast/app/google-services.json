@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "828515640270",
+    "firebase_url": "https://nova-champions-default-rtdb.firebaseio.com",
+    "project_id": "nova-champions",
+    "storage_bucket": "nova-champions.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:828515640270:android:cf4c047168519b5d0c419f",
+        "android_client_info": {
+          "package_name": "com.novachampions.broadcast"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBGQjOh09bTtG3iDaMIHVx5PQvA9t_TbAo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
