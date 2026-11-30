@@ -430,10 +430,171 @@ body.nova-chat-mode>main#app{width:100%;max-width:none;margin:0;padding:0;min-he
 .nova-notification-empty{padding:25px 14px;text-align:center;border:1px dashed #31547d;border-radius:14px;color:#a8b7d0;background:#101a2d}
 .nova-notification-note{margin:14px 2px;color:#8298b5;font-size:11px;line-height:1.7}
 
+
+/* ================= NOVA PRO THEME SYSTEM ================= */
+:root{
+  --nova-pro-blue:#238BFF;
+  --nova-pro-violet:#8057F5;
+  --nova-pro-radius:16px;
+}
+#novaThemeToggle{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  margin:12px auto 0;padding:10px 15px;border:1px solid #397db5;
+  border-radius:999px;background:linear-gradient(120deg,#173b65,#292052);
+  color:#eaf4ff;font-weight:800;font-size:12px;cursor:pointer;
+  box-shadow:0 6px 18px #0004;transition:transform .18s ease,filter .18s ease;
+}
+#novaThemeToggle:active{transform:scale(.97)}
+html[data-nova-theme="light"]{
+  color-scheme:light;
+  --bg:#f2f5fb;--panel:#ffffff;--muted:#65738a;--line:#dbe3f0;
+  --nova-text:#17243a;
+}
+html[data-nova-theme="dark"]{color-scheme:dark}
+html[data-nova-theme="light"] body{
+  background:radial-gradient(ellipse at 10% 0%,#dcecff,transparent 38%),
+    radial-gradient(ellipse at 90% 10%,#eee5ff,transparent 34%),#f2f5fb!important;
+  color:#17243a!important;
+}
+html[data-nova-theme="light"] header{
+  background:linear-gradient(135deg,#ffffff,#eaf2ff 58%,#f0ebff)!important;
+  border-bottom:1px solid #c9d9f2!important;box-shadow:0 8px 28px #263c6012!important;
+}
+html[data-nova-theme="light"] .logo,
+html[data-nova-theme="light"] h1,
+html[data-nova-theme="light"] h2,
+html[data-nova-theme="light"] .hero strong,
+html[data-nova-theme="light"] .stat b,
+html[data-nova-theme="light"] .match-score,
+html[data-nova-theme="light"] .standings-head strong,
+html[data-nova-theme="light"] .competition-subhead{color:#246fc4!important}
+html[data-nova-theme="light"] header p,
+html[data-nova-theme="light"] .muted,
+html[data-nova-theme="light"] .small{color:#64748b!important}
+html[data-nova-theme="light"] #nav{
+  background:#ffffffed!important;border-bottom:1px solid #dce5f2!important;
+  box-shadow:0 5px 18px #263c600c;
+}
+html[data-nova-theme="light"] .site-menu-toggle,
+html[data-nova-theme="light"] .site-menu-panel{
+  background:#fff!important;color:#245b9b!important;border-color:#cbdcf2!important;
+}
+html[data-nova-theme="light"] .site-current-page{color:#345477!important}
+html[data-nova-theme="light"] nav button,
+html[data-nova-theme="light"] .btn,
+html[data-nova-theme="light"] .competition-tab{
+  background:#edf4ff!important;color:#245b9b!important;border-color:#c8dcf5!important;
+}
+html[data-nova-theme="light"] nav button.active,
+html[data-nova-theme="light"] .btn.primary,
+html[data-nova-theme="light"] .competition-tab.active{
+  background:linear-gradient(120deg,#238bff,#8057f5)!important;color:#fff!important;
+}
+html[data-nova-theme="light"] .hero{
+  background:linear-gradient(135deg,#fff,#edf4ff 65%,#f4efff)!important;
+  border-color:#c9dcf4!important;box-shadow:0 12px 30px #294d7712!important;
+}
+html[data-nova-theme="light"] .stat,
+html[data-nova-theme="light"] .card,
+html[data-nova-theme="light"] .form,
+html[data-nova-theme="light"] .match-card,
+html[data-nova-theme="light"] .standings-scroll,
+html[data-nova-theme="light"] .stage-card,
+html[data-nova-theme="light"] .admin-tile,
+html[data-nova-theme="light"] .cup-round,
+html[data-nova-theme="light"] .cup-tie{
+  background:#fff!important;border-color:#dce4ef!important;color:#24344d!important;
+  box-shadow:0 5px 18px #243b5a0a;
+}
+html[data-nova-theme="light"] input,
+html[data-nova-theme="light"] select,
+html[data-nova-theme="light"] textarea{
+  background:#fff!important;color:#17243a!important;border-color:#cbd7e7!important;
+}
+html[data-nova-theme="light"] label{color:#53657e!important}
+html[data-nova-theme="light"] .standings-head{
+  background:linear-gradient(120deg,#eaf3ff,#f3efff)!important;border-color:#cbdcf2!important;
+}
+html[data-nova-theme="light"] .standings-table th{
+  color:#245b9b!important;background:#eaf2ff!important;border-bottom-color:#cbdcf2!important;
+}
+html[data-nova-theme="light"] .standings-table td{color:#26364d!important;border-bottom-color:#e6ebf2!important}
+html[data-nova-theme="light"] .standings-table tbody tr,
+html[data-nova-theme="light"] .standings-table tbody tr:nth-child(even){background:#fff!important}
+html[data-nova-theme="light"] .standings-table tbody tr:hover{background:#f1f6ff!important}
+html[data-nova-theme="light"] .team-mark{background:#edf4ff!important;border-color:#cbdcf2!important;color:#246fc4!important}
+html[data-nova-theme="light"] .standings-note{color:#64748b!important}
+html[data-nova-theme="light"] .admin-tile{background:linear-gradient(145deg,#fff,#edf4ff)!important}
+html[data-nova-theme="light"] .admin-note{background:#eff6ff!important;color:#344b68!important}
+html[data-nova-theme="light"] .admin-sidebar{
+  background:linear-gradient(180deg,#fff,#edf4ff)!important;border-color:#d5e1f0!important;
+}
+html[data-nova-theme="light"] .admin-sidebar-brand b,
+html[data-nova-theme="light"] .admin-side-link{color:#345477!important}
+html[data-nova-theme="light"] .admin-sidebar-brand,
+html[data-nova-theme="light"] .admin-sidebar-footer{border-color:#dce5f2!important}
+html[data-nova-theme="light"] .admin-side-link:hover,
+html[data-nova-theme="light"] .admin-side-link.active{
+  background:#e3efff!important;border-color:#b9d3f4!important;color:#174f8e!important;
+}
+html[data-nova-theme="light"] .admin-mobile-bar{background:#fff!important;border-color:#d5e1f0!important}
+html[data-nova-theme="light"] .admin-mobile-bar b{color:#245b9b!important}
+html[data-nova-theme="light"] .nova-chat-hero,
+html[data-nova-theme="light"] .nova-notifications-head{
+  background:linear-gradient(135deg,#fff,#edf4ff 65%,#f3efff)!important;border-color:#d1dff0!important;
+}
+html[data-nova-theme="light"] .nova-chat-brand h2{color:#246fc4!important}
+html[data-nova-theme="light"] .nova-chat-person,
+html[data-nova-theme="light"] .nova-chat-tab,
+html[data-nova-theme="light"] .nova-notification-card,
+html[data-nova-theme="light"] .nova-notification-empty{
+  background:#fff!important;color:#24344d!important;border-color:#dce4ef!important;
+}
+html[data-nova-theme="light"] .nova-chat-preview,
+html[data-nova-theme="light"] .nova-chat-meta,
+html[data-nova-theme="light"] .nova-chat-presence,
+html[data-nova-theme="light"] .nova-chat-note,
+html[data-nova-theme="light"] .nova-notification-bottom small{color:#64748b!important}
+html[data-nova-theme="light"] .nova-chat-tab.active{background:linear-gradient(120deg,#238bff,#8057f5)!important;color:#fff!important}
+html[data-nova-theme="light"] .nova-chat-full{background:#f2f5fb!important}
+html[data-nova-theme="light"] .nova-chat-full-head,
+html[data-nova-theme="light"] .nova-chat-compose{background:#fff!important;border-color:#dce4ef!important}
+html[data-nova-theme="light"] .nova-chat-full-title b,
+html[data-nova-theme="light"] .nova-notification-top b{color:#24344d!important}
+html[data-nova-theme="light"] .nova-chat-back{background:#edf4ff!important;color:#245b9b!important;border-color:#cbdcf2!important}
+html[data-nova-theme="light"] .nova-chat-bubble{background:#fff!important;color:#24344d!important;border-color:#dce4ef!important}
+html[data-nova-theme="light"] .nova-chat-bubble.mine{background:linear-gradient(135deg,#dcecff,#e9e1ff)!important;color:#17243a!important}
+html[data-nova-theme="light"] .nova-chat-bubble small{color:#64748b!important}
+html[data-nova-theme="light"] .nova-notification-card p{color:#53657e!important}
+html[data-nova-theme="light"] .nova-register{
+  background:radial-gradient(ellipse at 95% 0%,#dceaff,transparent 42%),linear-gradient(145deg,#fff,#edf4ff 70%,#f2efff)!important;
+  border-color:#cbdcf2!important;
+}
+html[data-nova-theme="light"] .nova-register-brand h3,
+html[data-nova-theme="light"] .nova-stage h3{color:#1d3555!important}
+html[data-nova-theme="light"] .nova-register-brand p,
+html[data-nova-theme="light"] .nova-stage>p,
+html[data-nova-theme="light"] .nova-register .muted{color:#64748b!important}
+html[data-nova-theme="light"] .nova-stage input,
+html[data-nova-theme="light"] .nova-stage select{background:#fff!important;color:#17243a!important;border-color:#cbd7e7!important}
+html[data-nova-theme="light"] .home-result-card{background:linear-gradient(135deg,#fff,#edf4ff)!important;border-color:#d1dff0!important}
+html[data-nova-theme="light"] .home-result-team{background:#f4f8ff!important;border-color:#dce5f2!important}
+html[data-nova-theme="light"] .home-result-name,
+html[data-nova-theme="light"] .home-result-score{color:#24344d!important}
+html[data-nova-theme="light"] footer{background:#eaf0f8!important;color:#64748b!important}
+html[data-nova-theme="light"] #musicToggle{box-shadow:0 6px 18px #243b5a22}
+@media(max-width:520px){
+  #novaThemeToggle{padding:9px 13px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  #novaThemeToggle{transition:none}
+}
+/* =============== END NOVA PRO THEME SYSTEM =============== */
+
 </style></head>
 <body>
 <div id="nova-splash-screen" role="img" aria-label="NOVA CHAMPIONS BY HOUSSNI"></div>
-<header><img src="assets/nova-champions-logo.png" alt="NOVA CHAMPIONS logo" style="display:block;width:min(190px,55vw);height:auto;max-height:190px;object-fit:contain;margin:0 auto 10px;border-radius:14px"><div class="logo">THE HOME OF CHAMPIONS</div><h1>NOVA CHAMPIONS</h1><p>OFFICIAL • FOOTBALL TOURNAMENTS</p></header>
+<header><img src="assets/nova-champions-logo.png" alt="NOVA CHAMPIONS logo" style="display:block;width:min(190px,55vw);height:auto;max-height:190px;object-fit:contain;margin:0 auto 10px;border-radius:14px"><div class="logo">THE HOME OF CHAMPIONS</div><h1>NOVA CHAMPIONS</h1><p>OFFICIAL • FOOTBALL TOURNAMENTS</p><button id="novaThemeToggle" type="button" aria-label="تبديل المظهر">☀️ الوضع الفاتح</button></header>
 <nav id="nav"></nav><main id="app"></main><footer>NOVA CHAMPIONS OFFICIAL • Cloud Edition</footer>
 <audio id="novaMusic" preload="auto"></audio>
 
@@ -2152,4 +2313,27 @@ document.addEventListener("pointerdown", () => {
         playNovaMusic();
     }
 }, { once: true });
-  </script></body></html>
+  
+// NOVA PRO: محفوظ محلياً لكل جهاز، ولا يغيّر بيانات Firebase.
+(function(){
+  const root=document.documentElement;
+  const toggle=document.getElementById("novaThemeToggle");
+  if(!toggle)return;
+  let saved="dark";
+  try{saved=localStorage.getItem("novaTheme")||"dark";}catch(e){}
+  function applyTheme(theme){
+    const selected=theme==="light"?"light":"dark";
+    root.setAttribute("data-nova-theme",selected);
+    toggle.textContent=selected==="dark"?"☀️ الوضع الفاتح":"🌙 الوضع الداكن";
+    toggle.setAttribute("aria-pressed",selected==="light"?"true":"false");
+    try{localStorage.setItem("novaTheme",selected);}catch(e){}
+    const meta=document.querySelector('meta[name="theme-color"]');
+    if(meta)meta.setAttribute("content",selected==="dark"?"#070B16":"#F2F5FB");
+  }
+  applyTheme(saved);
+  toggle.addEventListener("click",function(){
+    applyTheme(root.getAttribute("data-nova-theme")==="dark"?"light":"dark");
+  });
+})();
+
+</script></body></html>
