@@ -696,6 +696,58 @@ body.light .nova-page-heading p{color:#68738b}
 body.light .nova-competition-stats{border-color:rgba(80,90,130,.15)}
 /* END NOVA PRO STAGE 5 */
 
+
+
+/* ================= NOVA PRO STAGE 6 — STANDINGS & STATS ================= */
+.nova-standings-heading{margin-bottom:16px}
+.nova-stat-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.nova-stat-tile{min-width:0;padding:14px 12px;border-radius:17px;border:1px solid rgba(139,124,255,.2);background:linear-gradient(145deg,rgba(35,39,68,.98),rgba(17,22,39,.98));position:relative;overflow:hidden}
+.nova-stat-tile:after{content:"";position:absolute;width:65px;height:65px;right:-30px;top:-32px;border-radius:50%;background:rgba(139,124,255,.14)}
+.nova-stat-tile span{display:block;font-size:9px;letter-spacing:1px;color:#a8b4ca;font-weight:900}
+.nova-stat-tile b{display:block;font-size:26px;line-height:1.2;margin:7px 0 3px;color:#f2f0ff;font-weight:1000;font-variant-numeric:tabular-nums}
+.nova-stat-tile small{display:block;font-size:8px;color:#8f9db5;letter-spacing:.65px}
+.nova-leader-banner{display:flex;align-items:center;gap:13px;padding:14px 16px;margin:12px 0 17px;border-radius:18px;border:1px solid rgba(235,190,90,.3);background:radial-gradient(circle at 5% 50%,rgba(236,183,82,.14),transparent 34%),linear-gradient(110deg,rgba(71,55,34,.45),rgba(24,27,44,.96))}
+.nova-leader-cup{width:45px;height:45px;flex:0 0 45px;display:grid;place-items:center;border-radius:14px;background:rgba(236,183,82,.13);font-size:23px}
+.nova-leader-banner>div:nth-child(2){min-width:0;flex:1}
+.nova-leader-banner span{display:block;font-size:9px;letter-spacing:1px;font-weight:900;color:#e9c477}
+.nova-leader-banner b{display:block;font-size:16px;margin:3px 0;color:#fff;overflow-wrap:anywhere}
+.nova-leader-banner small{display:block;color:#aeb9cb;font-size:10px}
+.nova-leader-banner>strong{font-size:23px;color:#edc66f}
+.nova-standings-content .standings-head{margin-top:18px;border-radius:17px;background:linear-gradient(110deg,rgba(104,86,226,.19),rgba(34,151,202,.08))!important}
+.nova-standings-content .standings-scroll{border-radius:17px;border:1px solid rgba(139,124,255,.2);box-shadow:0 10px 26px rgba(0,0,0,.09)}
+.nova-standings-content .standings-table{min-width:650px}
+.nova-standings-content .standings-table thead th{padding:15px 11px!important;background:linear-gradient(90deg,rgba(104,86,226,.2),rgba(56,189,248,.09))!important}
+.nova-standings-content .standings-table tbody tr{transition:background .15s ease}
+.nova-standings-content .standings-table tbody tr:first-child{background:rgba(236,183,82,.075)}
+.nova-standings-content .standings-table tbody tr:first-child .rank-badge{box-shadow:0 0 0 3px rgba(236,183,82,.1)}
+.nova-standings-content .rank-badge{width:30px;height:30px;border-radius:10px;font-size:12px}
+.nova-standings-content .team-cell{font-weight:850!important}
+.nova-standings-content .team-mark{width:32px;height:32px;border-radius:10px}
+.nova-standings-content .points-cell{font-size:15px!important}
+.nova-standings-content .standings-note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px;margin:10px 3px;color:var(--muted,#9ba9bf);font-size:10px}
+.nova-standings-content .standings-note span:first-child{color:#8ddeb9}
+.nova-standings-content .stage-card{border-radius:17px;padding:15px!important}
+.nova-standings-content .stage-match{border-bottom:1px solid rgba(150,160,195,.12)!important}
+.nova-standings-content .stage-match:last-child{border-bottom:0!important}
+@media(max-width:560px){
+ .nova-stat-strip{gap:7px}
+ .nova-stat-tile{padding:11px 8px;border-radius:14px}
+ .nova-stat-tile b{font-size:22px}
+ .nova-stat-tile span{font-size:8px}
+ .nova-stat-tile small{font-size:7px}
+ .nova-leader-banner{padding:12px;gap:9px}
+ .nova-leader-banner b{font-size:14px}
+ .nova-standings-content .standings-note{display:block;line-height:1.7}
+}
+body.light .nova-stat-tile{background:linear-gradient(145deg,#fff,#f0f2ff);border-color:rgba(100,90,190,.18)}
+body.light .nova-stat-tile b{color:#252c4a}
+body.light .nova-stat-tile span,body.light .nova-stat-tile small{color:#69758d}
+body.light .nova-leader-banner{background:linear-gradient(110deg,#fff8e9,#f5f6ff)}
+body.light .nova-leader-banner b{color:#26304b}
+body.light .nova-leader-banner small{color:#6b768c}
+body.light .nova-standings-content .standings-table tbody tr:first-child{background:rgba(236,183,82,.11)}
+/* ================= END NOVA PRO STAGE 6 ================= */
+
 </style></head>
 <body>
 <div id="nova-splash-screen" role="img" aria-label="NOVA CHAMPIONS BY HOUSSNI"></div>
@@ -1519,8 +1571,23 @@ el.innerHTML=`<div class="nova-page-heading"><div><span class="nova-eyebrow">NOV
 ${old_form}`;
 }
 if(page==="matches"){el.innerHTML=matchesView(l)}
-if(page==="table"){const list=db.leagues.filter(x=>(x.mode||"league")===tableMode);if(selected&&!list.some(x=>String(x.id)===String(selected)))selected=null;if(!selected&&list.length)selected=String(list[0].id);const tl=list.find(x=>String(x.id)===String(selected));el.innerHTML=`<h2>${t("standings")}</h2>${tableModeSelect()}${tableModeLeagueSelect()}${!list.length?`<div class="card"><p class="muted">${t("noLeagues")}</p>${isAdmin?`<button class="btn primary" onclick="go('leagues')">${t("createLeague")}</button>`:""}</div>`:!tl?`<p class="muted">${t("chooseLeague")}</p>`:tableMode==="cup"?cupClassementView(tl):tableMode==="champions"?championsClassementView(tl):(()=>{const rows=standings(tl);return `<div class="standings-head"><div><strong>${esc(tl.name)}</strong><div class="muted">${esc(tl.season||"")} • ${tl.teams.length} ${t("teams")}</div></div><span class="pill">LEAGUE TABLE</span></div><div class="standings-scroll"><table class="standings-table"><thead><tr><th class="rank-cell">#</th><th style="text-align:start">${t("teams")}</th><th>${t("p")}</th><th>${t("w")}</th><th>${t("d")}</th><th>${t("l")}</th><th>${t("gf")}</th><th>${t("ga")}</th><th>${t("gd")}</th><th>${t("pts")}</th></tr></thead><tbody>${rows.map((x,i)=>`<tr><td class="rank-cell"><span class="rank-badge ${i===0?"gold":i===1?"silver":i===2?"bronze":""}">${i+1}</span></td><td class="team-cell"><span class="team-mark">${esc((x.name||"?").trim().slice(0,2).toUpperCase())}</span>${esc(x.name)}</td><td>${x.p}</td><td>${x.w}</td><td>${x.d}</td><td>${x.l}</td><td>${x.gf}</td><td>${x.ga}</td><td class="${x.gd>0?"gd-positive":x.gd<0?"gd-negative":""}">${x.gd>0?"+":""}${x.gd}</td><td class="points-cell">${x.pts}</td></tr>`).join("")||`<tr><td colspan="10" class="muted">${t("empty")}</td></tr>`}</tbody></table></div><div class="standings-note"><span><i></i>${lang==="ar"?"الترتيب حسب النقاط ثم فارق الأهداف":"Points, then goal difference"}</span><span>${lang==="ar"?"اسحب الجدول أفقياً لرؤية جميع الإحصائيات":"Swipe horizontally to view all stats"}</span></div>${isAdmin?`<div class="form"><h3>${t("addTeam")}</h3><input id="teamName" placeholder="${t("teamName")}"><button class="btn primary" onclick="addTeam()">${t("add")}</button></div>`:""}`})()}`;}
-if(page==="admin"){el.innerHTML=isAdmin?`<div class="admin-layout" id="novaAdminLayout">
+if(page==="table"){
+ const list=db.leagues.filter(x=>(x.mode||"league")===tableMode);
+ if(selected&&!list.some(x=>String(x.id)===String(selected)))selected=null;
+ if(!selected&&list.length)selected=String(list[0].id);
+ const tl=list.find(x=>String(x.id)===String(selected));
+ const rows=tl&&tableMode==="league"?standings(tl):[];
+ const leader=rows[0];
+ const totalPlayed=rows.reduce((n,x)=>n+x.p,0)/2;
+ const totalGoals=rows.reduce((n,x)=>n+x.gf,0);
+ const avgGoals=totalPlayed? (totalGoals/totalPlayed).toFixed(1):"0.0";
+ const tableContent=!list.length?`<div class="nova-empty-state"><div>📊</div><h3>${t("noLeagues")}</h3>${isAdmin?`<button class="btn primary" onclick="go('leagues')">${t("createLeague")}</button>`:""}</div>`:!tl?`<p class="muted">${t("chooseLeague")}</p>`:tableMode==="cup"?cupClassementView(tl):tableMode==="champions"?championsClassementView(tl):(()=>{return `<div class="standings-head"><div><strong>${esc(tl.name)}</strong><div class="muted">${esc(tl.season||"")} • ${tl.teams.length} ${t("teams")}</div></div><span class="pill">LEAGUE TABLE</span></div><div class="standings-scroll"><table class="standings-table"><thead><tr><th class="rank-cell">#</th><th style="text-align:start">${t("teams")}</th><th>${t("p")}</th><th>${t("w")}</th><th>${t("d")}</th><th>${t("l")}</th><th>${t("gf")}</th><th>${t("ga")}</th><th>${t("gd")}</th><th>${t("pts")}</th></tr></thead><tbody>${rows.map((x,i)=>`<tr><td class="rank-cell"><span class="rank-badge ${i===0?"gold":i===1?"silver":i===2?"bronze":""}">${i+1}</span></td><td class="team-cell"><span class="team-mark">${esc((x.name||"?").trim().slice(0,2).toUpperCase())}</span>${esc(x.name)}</td><td>${x.p}</td><td>${x.w}</td><td>${x.d}</td><td>${x.l}</td><td>${x.gf}</td><td>${x.ga}</td><td class="${x.gd>0?"gd-positive":x.gd<0?"gd-negative":""}">${x.gd>0?"+":""}${x.gd}</td><td class="points-cell">${x.pts}</td></tr>`).join("")||`<tr><td colspan="10" class="muted">${t("empty")}</td></tr>`}</tbody></table></div><div class="standings-note"><span><i></i>${lang==="ar"?"الترتيب حسب النقاط ثم فارق الأهداف":"Points, then goal difference"}</span><span>${lang==="ar"?"اسحب الجدول أفقياً لرؤية جميع الإحصائيات":"Swipe horizontally to view all stats"}</span></div>${isAdmin?`<div class="form"><h3>${t("addTeam")}</h3><input id="teamName" placeholder="${t("teamName")}"><button class="btn primary" onclick="addTeam()">${t("add")}</button></div>`:""}`})();
+
+ el.innerHTML=`<div class="nova-page-heading nova-standings-heading"><div><span class="nova-eyebrow">NOVA CHAMPIONS · PERFORMANCE</span><h2>${t("standings")}</h2><p>${lang==="ar"?"ترتيب الفرق وإحصائيات المنافسة":"Team rankings and competition statistics"}</p></div><div class="nova-heading-count"><b>${tl?(tl.teams||[]).length:0}</b><span>${t("teams")}</span></div></div>
+ ${tableModeSelect()}${tableModeLeagueSelect()}
+ ${tl&&tableMode==="league"?`<div class="nova-stat-strip"><div class="nova-stat-tile"><span>${lang==="ar"?"المباريات":lang==="fr"?"Matchs":"MATCHES"}</span><b>${totalPlayed}</b><small>${lang==="ar"?"المكتملة":lang==="fr"?"Joués":"PLAYED"}</small></div><div class="nova-stat-tile"><span>${lang==="ar"?"الأهداف":lang==="fr"?"Buts":"GOALS"}</span><b>${totalGoals}</b><small>${lang==="ar"?"إجمالي الأهداف":lang==="fr"?"Total des buts":"TOTAL SCORED"}</small></div><div class="nova-stat-tile"><span>${lang==="ar"?"معدل الأهداف":lang==="fr"?"Moyenne":"AVG / MATCH"}</span><b>${avgGoals}</b><small>${lang==="ar"?"لكل مباراة":lang==="fr"?"Par match":"PER MATCH"}</small></div></div>${leader?`<div class="nova-leader-banner"><div class="nova-leader-cup">🏆</div><div><span>${lang==="ar"?"متصدر الترتيب":lang==="fr"?"EN TÊTE":"CURRENT LEADER"}</span><b>${esc(leader.name)}</b><small>${leader.pts} ${t("pts")} · ${leader.p} ${t("p")} · ${leader.gd>0?"+":""}${leader.gd} GD</small></div><strong>#1</strong></div>`:""}`:""}
+ <div class="nova-standings-content">${tableContent}</div>`;
+}if(page==="admin"){el.innerHTML=isAdmin?`<div class="admin-layout" id="novaAdminLayout">
   <aside class="admin-sidebar" id="novaAdminSidebar">
     <div class="admin-sidebar-brand"><span class="admin-sidebar-mark">N</span><div><b>NOVA ADMIN</b><small>CONTROL CENTER</small></div></div>
     <button class="admin-side-link active" data-panel="admin-overview" onclick="adminNavigate('admin-overview')">▦ <span>لوحة التحكم</span></button>
