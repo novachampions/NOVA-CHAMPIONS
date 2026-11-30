@@ -751,6 +751,26 @@ body.light .nova-standings-content .standings-table tbody tr:first-child{backgro
 
 
 /* ================= NOVA PRO STAGE 7 — PLAYER IDENTITY CARD ================= */
+
+.nova-verified-badge{
+  display:inline-flex;align-items:center;gap:4px;vertical-align:middle;
+  margin-inline-start:7px;padding:4px 7px;border-radius:999px;
+  background:rgba(35,190,150,.14);border:1px solid rgba(67,220,178,.55);
+  color:#72f0ca;font-size:8px;font-weight:950;letter-spacing:.7px;
+  white-space:nowrap;box-shadow:0 0 14px rgba(67,220,178,.12)
+}
+.nova-verified-badge:before{
+  content:"";width:6px;height:6px;border-radius:50%;background:#55e6b8;
+  box-shadow:0 0 8px rgba(85,230,184,.7)
+}
+.nova-player-card-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.nova-player-card-actions .btn{flex:1 1 145px;min-height:42px}
+@media(max-width:480px){
+  .nova-verified-badge{font-size:7px;padding:3px 5px}
+  .nova-player-card-actions{display:grid;grid-template-columns:1fr 1fr}
+  .nova-player-card-actions .btn:first-child{grid-column:1/-1}
+}
+
 .nova-player-card-v7{
   --card-a:#52dcff;--card-b:#7657ff;
   isolation:isolate;max-width:820px!important;padding:22px!important;
@@ -829,7 +849,8 @@ body.light .nova-player-card-v7{color:#fff!important}
 body.light .nova-player-card-v7 .nova-player-card-name,body.light .nova-player-card-v7 .nova-player-card-info b{color:#fff!important}
 /* ================= END NOVA PRO STAGE 7 ================= */
 
-</style></head>
+</style><!-- NOVA CHAMPIONS PRO STAGE 8: VERIFIED + ACHIEVEMENTS + SHARE -->
+</head>
 <body>
 <div id="nova-splash-screen" role="img" aria-label="NOVA CHAMPIONS BY HOUSSNI"></div>
 <header><img src="assets/nova-champions-logo.png" alt="NOVA CHAMPIONS logo" style="display:block;width:min(190px,55vw);height:auto;max-height:190px;object-fit:contain;margin:0 auto 10px;border-radius:14px"><div class="logo">THE HOME OF CHAMPIONS</div><h1>NOVA CHAMPIONS</h1><p>OFFICIAL • FOOTBALL TOURNAMENTS</p><button id="novaThemeToggle" type="button" aria-label="تبديل المظهر">☀️ الوضع الفاتح</button></header>
@@ -1017,7 +1038,8 @@ async function publishPublicPlayerCard(uid,profile,team){
     updatedAt:Date.now(),
     cardTier:["classic","bronze","silver","gold","elite","legend"].includes(profile.cardTier)?profile.cardTier:"classic",
     novaXP:Number.isFinite(Number(profile.novaXP))?Number(profile.novaXP):0,
-    achievements:Array.isArray(profile.achievements)?profile.achievements:[]
+    achievements:Array.isArray(profile.achievements)?profile.achievements:[],
+    verified:profile.verified===true
   };
   await cloud.collection("publicPlayerCards").doc(uid).set(safeCard,{merge:true});
 }
@@ -1088,6 +1110,8 @@ async function loadAdminPlayerTeams(){
         <label>رتبة بطاقة اللاعب — تحت مراقبة الإدارة</label><select id="tier-${uid}" style="margin:6px 0 10px"><option value="classic" ${(owner.cardTier||"classic")==="classic"?"selected":""}>NOVA CLASSIC</option><option value="bronze" ${owner.cardTier==="bronze"?"selected":""}>NOVA BRONZE</option><option value="silver" ${owner.cardTier==="silver"?"selected":""}>NOVA SILVER</option><option value="gold" ${owner.cardTier==="gold"?"selected":""}>NOVA GOLD</option><option value="elite" ${owner.cardTier==="elite"?"selected":""}>NOVA ELITE</option><option value="legend" ${owner.cardTier==="legend"?"selected":""}>NOVA LEGEND</option></select>
         <div class="admin-actions">
           <button class="btn primary" onclick="savePlayerCardTier('${uid}')">حفظ رتبة البطاقة</button>
+          <button class="btn" onclick="togglePlayerVerified('${uid}',${owner.verified===true})">${owner.verified===true?"إزالة توثيق NOVA":"منح توثيق NOVA"}</button>
+          <button class="btn" onclick="adminEditPlayerAchievements('${uid}')">إدارة الإنجازات</button>
           <button class="btn" onclick="adminEditPlayer('${uid}')">تعديل الحساب والألعاب</button>
           <button class="btn ${isBlocked?"primary":"danger"}" onclick="togglePlayerBan('${uid}',${isBlocked})">${isBlocked?"رفع الحظر":"حظر اللاعب"}</button>
         </div>
@@ -1095,6 +1119,54 @@ async function loadAdminPlayerTeams(){
     }).join("");
   }catch(e){box.innerHTML='<p class="muted">خطأ: '+esc(e.message||e)+'</p>';}
 }
+
+async function togglePlayerVerified(uid,isVerified){
+  if(!isAdmin||!uid)return;
+  const next=!isVerified;
+  if(!confirm(next?"منح هذا اللاعب شارة NOVA VERIFIED؟":"إزالة شارة التوثيق من هذا اللاعب؟"))return;
+  try{
+    const ref=cloud.collection("playerProfiles").doc(uid);
+    await ref.set({verified:next,verifiedAt:next?Date.now():null,verifiedBy:next?(currentUser?.uid||"admin"):null},{merge:true});
+    const [profileSnap,teamSnap]=await Promise.all([ref.get(),cloud.collection("playerTeams").doc(uid).get()]);
+    await publishPublicPlayerCard(uid,profileSnap.exists?profileSnap.data()||{}:{},teamSnap.exists?teamSnap.data()||{}:{});
+    alert(next?"تم توثيق اللاعب ونشر الشارة.":"تمت إزالة التوثيق.");
+    loadAdminPlayerTeams();
+  }catch(e){alert("تعذر تحديث التوثيق: "+(e.message||e));}
+}
+async function adminEditPlayerAchievements(uid){
+  if(!isAdmin||!uid)return;
+  try{
+    const ref=cloud.collection("playerProfiles").doc(uid);
+    const snap=await ref.get(),profile=snap.exists?snap.data()||{}:{};
+    const current=Array.isArray(profile.achievements)?profile.achievements.join(", "):"";
+    const raw=prompt("أدخل الإنجازات الرسمية مفصولة بفاصلة. اتركها فارغة لمسحها:",current);
+    if(raw===null)return;
+    const achievements=[...new Set(raw.split(",").map(x=>x.trim()).filter(Boolean))].slice(0,12);
+    await ref.set({achievements,achievementsUpdatedAt:Date.now(),achievementsUpdatedBy:currentUser?.uid||"admin"},{merge:true});
+    const [profileSnap,teamSnap]=await Promise.all([ref.get(),cloud.collection("playerTeams").doc(uid).get()]);
+    await publishPublicPlayerCard(uid,profileSnap.exists?profileSnap.data()||{}:{},teamSnap.exists?teamSnap.data()||{}:{});
+    alert("تم تحديث إنجازات اللاعب.");
+    loadAdminPlayerTeams();
+  }catch(e){alert("تعذر تحديث الإنجازات: "+(e.message||e));}
+}
+async function sharePlayerCard(uid){
+  const url=location.origin+location.pathname+"?player="+encodeURIComponent(uid);
+  const title="NOVA CHAMPIONS — Player Card";
+  const text="شوف بطاقة اللاعب على NOVA CHAMPIONS";
+  try{
+    if(navigator.share){
+      await navigator.share({title,text,url});
+    }else{
+      await navigator.clipboard.writeText(url);
+      alert("تم نسخ رابط البطاقة. تقدر تشاركو مع أصحابك.");
+    }
+  }catch(e){
+    if(e&&e.name==="AbortError")return;
+    try{await navigator.clipboard.writeText(url);alert("تم نسخ رابط البطاقة.");}
+    catch(copyError){prompt("انسخ رابط بطاقة اللاعب:",url);}
+  }
+}
+
 async function savePlayerCardTier(uid){
   if(!isAdmin||!uid)return;
   const tier=document.getElementById("tier-"+uid)?.value||"classic";
@@ -2272,7 +2344,7 @@ async function playerCardView(){
       const profile=profileSnap.exists?profileSnap.data()||{}:{};
       const team=teamSnap.exists?teamSnap.data()||{}:{};
       if(!profile.name)throw new Error("ملف اللاعب غير موجود أو ما عندكش صلاحية قراءته.");
-      card={uid,playerId:novaPlayerId(uid),name:profile.name,country:profile.country||"",gameIds:novaGameIds(profile.gameIds?.length?profile:team),photoUrl:profile.photoUrl||profile.photoURL||profile.avatarUrl||"",teamName:team.name||"",teamOverall:Number(team.overall)||100,cardTier:profile.cardTier||"classic",novaXP:Number(profile.novaXP)||0,achievements:Array.isArray(profile.achievements)?profile.achievements:[]};
+      card={uid,playerId:novaPlayerId(uid),name:profile.name,country:profile.country||"",gameIds:novaGameIds(profile.gameIds?.length?profile:team),photoUrl:profile.photoUrl||profile.photoURL||profile.avatarUrl||"",teamName:team.name||"",teamOverall:Number(team.overall)||100,cardTier:profile.cardTier||"classic",novaXP:Number(profile.novaXP)||0,achievements:Array.isArray(profile.achievements)?profile.achievements:[],verified:profile.verified===true};
       try{await publishPublicPlayerCard(uid,profile,team);}catch(e){console.warn("Public card publish pending rules:",e);}
     }else{
       if(publicReadError)throw new Error("ما قدرناش نقراو البطاقة العامة. خاص صلاحيات قراءة publicPlayerCards فـ Firestore Rules.");
@@ -2300,7 +2372,7 @@ async function playerCardView(){
           <div class="nova-photo-frame"><img class="nova-player-card-photo" src="${esc(card.photoUrl||'assets/nova-champions-logo.png')}" alt="صورة اللاعب" onerror="this.onerror=null;this.src='assets/nova-champions-logo.png'"><span class="nova-photo-caption">OFFICIAL PLAYER</span></div>
           <div class="nova-player-identity">
             <div class="nova-player-overline">COMPETITIVE PROFILE</div>
-            <div class="nova-player-card-name">${esc(card.name||"NOVA PLAYER")}</div>
+            <div class="nova-player-card-name">${esc(card.name||"NOVA PLAYER")} ${card.verified===true?'<span class="nova-verified-badge" title="NOVA VERIFIED">✓ VERIFIED</span>':""}</div>
             <div class="nova-player-card-id">${esc(card.playerId||novaPlayerId(uid))}</div>
             <div class="nova-player-game-chip">🎮 ${esc(games)}</div>
           </div>
@@ -2323,7 +2395,7 @@ async function playerCardView(){
         </div>
       </article>
       <div class="card" style="margin:12px 0"><b>الإنجازات والبطولات</b>${achievements.length?`<div class="actions" style="margin-top:9px">${achievements.map(a=>`<span class="pill">${esc(a)}</span>`).join("")}</div>`:'<p class="muted">مازال ما تسجلو حتى إنجاز رسمي.</p>'}</div>
-      <div class="nova-player-card-actions"><button class="btn primary" onclick="copyPlayerCardLink('${esc(uid)}')">🔗 نسخ رابط البطاقة</button>${currentUser?.uid===uid?'<button class="btn" onclick="go(&quot;player&quot;)">تعديل الحساب</button>':''}</div>`;
+      <div class="nova-player-card-actions"><button class="btn primary" onclick="sharePlayerCard('${esc(uid)}')">↗️ مشاركة البطاقة</button><button class="btn" onclick="copyPlayerCardLink('${esc(uid)}')">🔗 نسخ الرابط</button>${currentUser?.uid===uid?'<button class="btn" onclick="go(&quot;player&quot;)">تعديل الحساب</button>':''}</div>`;
   }catch(e){el.innerHTML=`<button class="btn" onclick="returnFromPlayerCard()">← رجوع</button><div class="card" style="margin-top:12px"><h2>تعذر عرض البطاقة</h2><p class="muted">${esc(e.message||e)}</p></div>`;}
 }
 
