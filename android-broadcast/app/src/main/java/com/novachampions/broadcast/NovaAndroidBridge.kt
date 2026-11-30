@@ -23,4 +23,9 @@ class NovaAndroidBridge(private val activity: MainActivity) {
     fun setBannerVisible(visible: Boolean) {
         activity.setBannerVisible(visible)
     }
+
+    @JavascriptInterface
+    fun getFcmToken(): String {
+        return activity.getFcmToken()
+    }
 }
