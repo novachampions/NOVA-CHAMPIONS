@@ -748,6 +748,87 @@ body.light .nova-leader-banner small{color:#6b768c}
 body.light .nova-standings-content .standings-table tbody tr:first-child{background:rgba(236,183,82,.11)}
 /* ================= END NOVA PRO STAGE 6 ================= */
 
+
+
+/* ================= NOVA PRO STAGE 7 — PLAYER IDENTITY CARD ================= */
+.nova-player-card-v7{
+  --card-a:#52dcff;--card-b:#7657ff;
+  isolation:isolate;max-width:820px!important;padding:22px!important;
+  border-radius:25px!important;border:1px solid color-mix(in srgb,var(--card-a) 58%,transparent)!important;
+  background:
+    linear-gradient(115deg,transparent 0 58%,rgba(255,255,255,.025) 58% 59%,transparent 59%),
+    radial-gradient(ellipse at 3% 95%,color-mix(in srgb,var(--card-b) 34%,transparent),transparent 43%),
+    radial-gradient(circle at 95% 8%,color-mix(in srgb,var(--card-a) 22%,transparent),transparent 34%),
+    linear-gradient(135deg,#151d32 0%,#0b1020 58%,#080d19 100%)!important;
+  box-shadow:0 24px 55px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.18)!important;
+}
+.nova-player-card-v7:before{width:300px;height:300px;right:-150px;top:-170px;border-width:2px;opacity:.8}
+.nova-player-card-v7:after{content:"NOVA CHAMPIONS  •  OFFICIAL PLAYER CARD";right:22px;bottom:12px;letter-spacing:2.4px;font-size:7px}
+.nova-player-card-v7.bronze{--card-a:#e5a16b;--card-b:#a65c32}
+.nova-player-card-v7.silver{--card-a:#dce8f5;--card-b:#829bb5}
+.nova-player-card-v7.gold{--card-a:#ffdc79;--card-b:#bd8628}
+.nova-player-card-v7.elite{--card-a:#5de5ff;--card-b:#745cff}
+.nova-player-card-v7.legend{--card-a:#ff83df;--card-b:#8d5aff}
+.nova-brand-lockup{display:flex;align-items:center;gap:9px;position:relative;z-index:2}
+.nova-brand-symbol{width:33px;height:33px;display:grid;place-items:center;border:1px solid var(--card-a);border-radius:10px;color:var(--card-a);font-weight:1000;font-size:19px;transform:skew(-7deg);box-shadow:0 0 18px color-mix(in srgb,var(--card-a) 22%,transparent)}
+.nova-player-card-v7 .nova-player-card-brand{font-size:9px;line-height:1.2;letter-spacing:2px}
+.nova-player-card-brand b{font-size:12px;letter-spacing:2.4px}
+.nova-player-card-v7 .nova-player-card-tier{background:color-mix(in srgb,var(--card-a) 10%,transparent);box-shadow:0 0 18px color-mix(in srgb,var(--card-a) 12%,transparent);display:flex;align-items:center;gap:6px}
+.nova-player-card-tier i{font-style:normal;font-size:13px}
+.nova-card-watermark{position:absolute;z-index:-1;right:15px;top:45px;font-size:240px;line-height:1;font-weight:1000;font-style:italic;color:rgba(255,255,255,.025);pointer-events:none}
+.nova-player-card-v7 .nova-player-card-main{align-items:center;gap:21px;margin:25px 0 21px}
+.nova-photo-frame{position:relative;flex:0 0 auto;padding:5px;border:1px solid color-mix(in srgb,var(--card-a) 70%,transparent);border-radius:19px;background:linear-gradient(145deg,color-mix(in srgb,var(--card-a) 22%,transparent),rgba(255,255,255,.035));box-shadow:0 12px 28px rgba(0,0,0,.25)}
+.nova-player-card-v7 .nova-player-card-photo{display:block;width:142px;height:154px;flex-basis:142px;border:0;border-radius:14px;box-shadow:none}
+.nova-photo-caption{position:absolute;left:5px;right:5px;bottom:5px;padding:5px 3px;border-radius:0 0 11px 11px;text-align:center;background:rgba(4,9,20,.78);color:#fff;font-size:7px;letter-spacing:1.5px;font-weight:950}
+.nova-player-identity{min-width:0;position:relative;z-index:1}
+.nova-player-overline{font-size:9px;letter-spacing:2.1px;color:var(--card-a);font-weight:950;margin-bottom:8px}
+.nova-player-card-v7 .nova-player-card-name{font-size:clamp(22px,4vw,31px);letter-spacing:-.5px;line-height:1.12;margin-bottom:8px}
+.nova-player-card-v7 .nova-player-card-id{display:inline-block;padding:5px 9px;border-radius:7px;background:color-mix(in srgb,var(--card-a) 10%,transparent);border:1px solid color-mix(in srgb,var(--card-a) 24%,transparent);font-size:10px}
+.nova-player-game-chip{display:table;max-width:100%;margin-top:10px;padding:6px 9px;border-radius:8px;background:rgba(255,255,255,.07);color:#dce8fa;font-size:10px;overflow-wrap:anywhere}
+.nova-player-card-v7 .nova-player-card-info{gap:9px}
+.nova-player-card-v7 .nova-player-card-info>div{padding:12px;border-radius:13px;background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.12)}
+.nova-player-card-v7 .nova-player-card-info small{font-size:9px;letter-spacing:.3px;color:#b7c6dc}
+.nova-player-card-v7 .nova-player-card-info b{font-size:13px;color:#fff}
+.nova-player-card-info b em{font-size:9px;font-style:normal;color:var(--card-a);letter-spacing:1px}
+.nova-card-section-label{display:flex;align-items:center;gap:10px;margin:17px 0 8px;color:var(--card-a);font-size:8px;font-weight:950;letter-spacing:1.8px}
+.nova-card-section-label i{height:1px;flex:1;background:linear-gradient(90deg,color-mix(in srgb,var(--card-a) 50%,transparent),transparent)}
+.nova-player-card-v7 .nova-player-card-stats{gap:9px;margin-top:0}
+.nova-player-card-v7 .nova-player-card-stats>div{padding:13px 5px;border-radius:13px;background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.13)}
+.nova-player-card-v7 .nova-player-card-stats b{font-size:24px;color:var(--card-a)}
+.nova-player-card-v7 .nova-player-card-stats small{font-size:9px;color:#c1cde0}
+.nova-player-card-v7 .nova-player-card-footer{margin-top:18px;padding-top:14px;border-color:rgba(255,255,255,.17)}
+.nova-card-footer-copy b{display:block;color:#d9e6f7;font-size:11px;letter-spacing:1px}
+.nova-card-footer-copy b strong{font-size:17px;color:var(--card-a);margin-left:5px}
+.nova-card-footer-copy span,.nova-card-footer-copy small{display:block;margin-top:4px;font-size:7px;letter-spacing:1.2px;color:#9cacc4}
+.nova-qr-wrap{display:flex;align-items:center;gap:8px}
+.nova-qr-wrap>span{font-size:7px;letter-spacing:1px;color:#aab9d0;font-weight:900}
+.nova-player-card-v7 .nova-player-card-qr{width:68px;height:68px;border:2px solid #fff}
+.nova-player-card-actions .btn{border-radius:12px;padding:11px 16px}
+.nova-player-card-actions .btn.primary{background:linear-gradient(110deg,#7561ef,#268fc7);border:0}
+@media(max-width:520px){
+ .nova-player-card-v7{padding:14px!important;border-radius:19px!important}
+ .nova-player-card-v7 .nova-player-card-main{gap:12px;margin:19px 0 16px}
+ .nova-player-card-v7 .nova-player-card-photo{width:100px;height:118px;flex-basis:100px}
+ .nova-player-card-v7 .nova-player-card-name{font-size:19px}
+ .nova-player-overline{font-size:7px;letter-spacing:1.3px}
+ .nova-player-game-chip{font-size:8px;padding:5px 6px}
+ .nova-player-card-v7 .nova-player-card-info{gap:6px}
+ .nova-player-card-v7 .nova-player-card-info>div{padding:9px}
+ .nova-player-card-v7 .nova-player-card-info small{font-size:8px}
+ .nova-player-card-v7 .nova-player-card-info b{font-size:11px}
+ .nova-player-card-v7 .nova-player-card-stats{gap:5px}
+ .nova-player-card-v7 .nova-player-card-stats>div{padding:10px 3px}
+ .nova-player-card-v7 .nova-player-card-stats b{font-size:20px}
+ .nova-player-card-v7 .nova-player-card-stats small{font-size:8px}
+ .nova-qr-wrap{gap:4px}
+ .nova-qr-wrap>span{font-size:6px}
+ .nova-player-card-v7 .nova-player-card-qr{width:55px;height:55px}
+ .nova-card-watermark{font-size:170px;top:70px}
+}
+body.light .nova-player-card-v7{color:#fff!important}
+body.light .nova-player-card-v7 .nova-player-card-name,body.light .nova-player-card-v7 .nova-player-card-info b{color:#fff!important}
+/* ================= END NOVA PRO STAGE 7 ================= */
+
 </style></head>
 <body>
 <div id="nova-splash-screen" role="img" aria-label="NOVA CHAMPIONS BY HOUSSNI"></div>
@@ -2209,24 +2290,37 @@ async function playerCardView(){
     const shareUrl=location.origin+location.pathname+"?player="+encodeURIComponent(uid);
     const qrUrl="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=5&data="+encodeURIComponent(shareUrl);
     el.innerHTML=`<button class="btn" onclick="returnFromPlayerCard()">← رجوع</button>
-      <article class="nova-player-card ${tier}">
-        <div class="nova-player-card-head"><span class="nova-player-card-brand">NOVA CHAMPIONS</span><span class="nova-player-card-tier">${tierLabel}</span></div>
+      <article class="nova-player-card nova-player-card-v7 ${tier}">
+        <div class="nova-card-watermark">N</div>
+        <div class="nova-player-card-head">
+          <div class="nova-brand-lockup"><span class="nova-brand-symbol">N</span><span class="nova-player-card-brand">NOVA<br><b>CHAMPIONS</b></span></div>
+          <span class="nova-player-card-tier"><i>✦</i> ${tierLabel}</span>
+        </div>
         <div class="nova-player-card-main">
-          <img class="nova-player-card-photo" src="${esc(card.photoUrl||'assets/nova-champions-logo.png')}" alt="صورة اللاعب" onerror="this.onerror=null;this.src='assets/nova-champions-logo.png'">
-          <div style="min-width:0"><div class="nova-player-card-name">${esc(card.name||"NOVA PLAYER")}</div><div class="nova-player-card-id">${esc(card.playerId||novaPlayerId(uid))}</div><div class="muted" style="margin-top:7px">OFFICIAL PLAYER IDENTITY</div></div>
+          <div class="nova-photo-frame"><img class="nova-player-card-photo" src="${esc(card.photoUrl||'assets/nova-champions-logo.png')}" alt="صورة اللاعب" onerror="this.onerror=null;this.src='assets/nova-champions-logo.png'"><span class="nova-photo-caption">OFFICIAL PLAYER</span></div>
+          <div class="nova-player-identity">
+            <div class="nova-player-overline">COMPETITIVE PROFILE</div>
+            <div class="nova-player-card-name">${esc(card.name||"NOVA PLAYER")}</div>
+            <div class="nova-player-card-id">${esc(card.playerId||novaPlayerId(uid))}</div>
+            <div class="nova-player-game-chip">🎮 ${esc(games)}</div>
+          </div>
         </div>
         <div class="nova-player-card-info">
-          <div><small>COUNTRY / البلد</small><b>${esc(country)}</b></div>
-          <div><small>TEAM / الفريق</small><b>${esc(teamName)}</b></div>
-          <div><small>GAMES / الألعاب</small><b>${esc(games)}</b></div>
-          <div><small>TEAM OVERALL / تقييم الفريق</small><b>${Number(card.teamOverall)||100}</b></div>
+          <div><small>🌍 COUNTRY / البلد</small><b>${esc(country)}</b></div>
+          <div><small>🛡️ TEAM / الفريق</small><b>${esc(teamName)}</b></div>
+          <div><small>🎮 GAME / اللعبة</small><b>${esc(games)}</b></div>
+          <div><small>⚡ TEAM OVERALL</small><b>${Number(card.teamOverall)||100}<em> OVR</em></b></div>
         </div>
+        <div class="nova-card-section-label"><span>PLAYER PERFORMANCE</span><i></i></div>
         <div class="nova-player-card-stats">
           <div><b>${stats.p}</b><small>مباريات الفريق</small></div>
           <div><b>${stats.w}</b><small>انتصارات الفريق</small></div>
           <div><b>${winRate}%</b><small>نسبة فوز الفريق</small></div>
         </div>
-        <div class="nova-player-card-footer"><div><b style="display:block;color:var(--card-a);font-size:12px">NOVA XP: ${Number(card.novaXP)||0}</b><span>PLAYER PROFILE • NOVA CHAMPIONS</span></div><img class="nova-player-card-qr" src="${qrUrl}" alt="QR code" loading="lazy"></div>
+        <div class="nova-player-card-footer">
+          <div class="nova-card-footer-copy"><b>NOVA XP <strong>${Number(card.novaXP)||0}</strong></b><span>PLAYER IDENTITY · VERIFIED PROFILE</span><small>POWERED BY NOVA CHAMPIONS</small></div>
+          <div class="nova-qr-wrap"><span>SCAN PROFILE</span><img class="nova-player-card-qr" src="${qrUrl}" alt="QR code" loading="lazy"></div>
+        </div>
       </article>
       <div class="card" style="margin:12px 0"><b>الإنجازات والبطولات</b>${achievements.length?`<div class="actions" style="margin-top:9px">${achievements.map(a=>`<span class="pill">${esc(a)}</span>`).join("")}</div>`:'<p class="muted">مازال ما تسجلو حتى إنجاز رسمي.</p>'}</div>
       <div class="nova-player-card-actions"><button class="btn primary" onclick="copyPlayerCardLink('${esc(uid)}')">🔗 نسخ رابط البطاقة</button>${currentUser?.uid===uid?'<button class="btn" onclick="go(&quot;player&quot;)">تعديل الحساب</button>':''}</div>`;
