@@ -853,6 +853,41 @@ body.light .nova-player-card-v7 .nova-player-card-name,body.light .nova-player-c
 .nova-pro-verified-ribbon span{font-size:15px}.nova-pro-verified-ribbon b{display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#f6ca65;color:#111827;font-size:11px}
 .nova-pro-main-stats>div{background:linear-gradient(145deg,rgba(39,170,255,.12),rgba(116,82,255,.13))!important;border-color:rgba(92,173,255,.3)!important}
 .nova-pro-main-stats b{font-size:clamp(15px,3vw,23px)!important;overflow-wrap:anywhere}
+
+/* NOVA PRO STAGE 9.1 — compact mobile card + non-overlapping music control */
+@media(max-width:520px){
+  .nova-player-card-v7{padding:12px!important;border-radius:17px!important}
+  .nova-player-card-v7 .nova-player-card-head{gap:8px}
+  .nova-player-card-v7 .nova-player-card-main{gap:10px!important;margin:13px 0 12px!important}
+  .nova-player-card-v7 .nova-player-card-photo{width:88px!important;height:104px!important;flex-basis:88px!important}
+  .nova-photo-frame{padding:4px!important;border-radius:14px!important}
+  .nova-photo-caption{font-size:6px!important;letter-spacing:1px!important}
+  .nova-player-card-v7 .nova-player-card-name{font-size:18px!important;margin-bottom:5px!important}
+  .nova-player-overline{font-size:7px!important;margin-bottom:5px!important}
+  .nova-player-card-v7 .nova-player-card-id{font-size:9px!important;padding:4px 7px!important}
+  .nova-player-game-chip{margin-top:6px!important;font-size:8px!important;padding:5px 6px!important}
+  .nova-pro-verified-ribbon{margin:5px 0 3px!important;padding:6px 8px!important;font-size:8px!important;letter-spacing:1px!important}
+  .nova-player-card-v7 .nova-player-card-info{gap:6px!important}
+  .nova-player-card-v7 .nova-player-card-info>div{padding:8px!important;border-radius:11px!important}
+  .nova-player-card-v7 .nova-player-card-info small{font-size:7px!important}
+  .nova-player-card-v7 .nova-player-card-info b{font-size:10px!important}
+  .nova-card-section-label{margin:11px 0 6px!important;font-size:7px!important}
+  .nova-player-card-v7 .nova-player-card-stats{gap:5px!important}
+  .nova-player-card-v7 .nova-player-card-stats>div{padding:8px 3px!important;border-radius:11px!important}
+  .nova-player-card-v7 .nova-player-card-stats b{font-size:17px!important}
+  .nova-player-card-v7 .nova-player-card-stats small{font-size:7px!important}
+  .nova-pro-achievements{margin-top:10px!important;padding:10px!important;border-radius:13px!important}
+  .nova-pro-achievements-title{font-size:10px!important}
+  .nova-pro-achievements-list{gap:5px!important}
+  .nova-pro-achievements-list span{font-size:9px!important;padding:6px 7px!important}
+  .nova-player-card-v7 .nova-player-card-footer{margin-top:11px!important;padding-top:9px!important}
+  .nova-player-card-v7 .nova-player-card-qr{width:48px!important;height:48px!important}
+  .nova-player-card-actions{margin:10px 0!important;gap:7px!important}
+  #musicToggle{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;display:block!important;margin:12px 12px 18px auto!important;padding:7px 10px!important;font-size:10px!important;box-shadow:0 5px 14px #0003}
+}
+@media(min-width:521px){
+  #musicToggle{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;display:block!important;margin:12px 18px 20px auto!important}
+}
 .nova-pro-team-stats b{font-size:19px!important}
 .nova-pro-achievements{position:relative;z-index:1;margin-top:15px;padding:13px;border:1px solid rgba(255,202,96,.28);border-radius:14px;background:linear-gradient(120deg,rgba(255,190,65,.08),rgba(115,88,255,.08))}
 .nova-pro-achievements-title{margin-bottom:9px;color:#ffdb8b;font-size:10px;font-weight:1000;letter-spacing:1.2px}
@@ -871,9 +906,9 @@ body.light .nova-player-card-v7 .nova-player-card-name,body.light .nova-player-c
 <audio id="novaMusic" preload="auto"></audio>
 
 <button id="musicToggle"
-style="position:fixed;bottom:18px;left:18px;z-index:9999;
+style="position:relative;display:block;margin:12px 12px 20px auto;z-index:5;
 background:#d8b45a;color:#111;border:0;border-radius:50px;
-padding:12px 16px;font-weight:bold;">
+padding:8px 12px;font-size:11px;font-weight:bold;">
 🎵 تشغيل الموسيقى
 </button>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -2348,10 +2383,8 @@ async function playerCardView(){
     let card={},publicSnap=null,publicReadError=null;
     try{publicSnap=await cloud.collection("publicPlayerCards").doc(uid).get();}
     catch(readError){publicReadError=readError;}
-    if(publicSnap?.exists){
-      card=publicSnap.data()||{};
-    }else if(currentUser?.uid===uid){
-      // مالك الحساب يقدر يشوف بطاقته من ملفه حتى إلا كانت قراءة publicPlayerCards ممنوعة.
+    if(currentUser?.uid===uid){
+      // Refresh the owner's public card from the current profile/team records so older published cards do not keep stale blank fields.
       const [profileSnap,teamSnap]=await Promise.all([
         cloud.collection("playerProfiles").doc(uid).get(),
         cloud.collection("playerTeams").doc(uid).get()
@@ -2359,8 +2392,11 @@ async function playerCardView(){
       const profile=profileSnap.exists?profileSnap.data()||{}:{};
       const team=teamSnap.exists?teamSnap.data()||{}:{};
       if(!profile.name)throw new Error("ملف اللاعب غير موجود أو ما عندكش صلاحية قراءته.");
-      card={uid,playerId:novaPlayerId(uid),name:profile.name,country:profile.country||"",gameIds:novaGameIds(profile.gameIds?.length?profile:team),photoUrl:profile.photoUrl||profile.photoURL||profile.avatarUrl||"",teamName:team.name||"",teamOverall:Number(team.overall)||100,formation:String(team.formation||""),rank:String(profile.rank||""),cardTier:profile.cardTier||"classic",novaXP:Number(profile.novaXP)||0,achievements:Array.isArray(profile.achievements)?profile.achievements:[],verified:profile.verified===true};
-      try{await publishPublicPlayerCard(uid,profile,team);}catch(e){console.warn("Public card publish pending rules:",e);}
+      const freshCard={uid,playerId:novaPlayerId(uid),name:profile.name,country:profile.country||"",gameIds:novaGameIds(profile.gameIds?.length?profile:team),photoUrl:profile.photoUrl||profile.photoURL||profile.avatarUrl||"",teamName:team.name||"",teamOverall:Number(team.overall)||100,formation:String(team.formation||""),rank:String(profile.rank||""),cardTier:profile.cardTier||"classic",novaXP:Number(profile.novaXP)||0,achievements:Array.isArray(profile.achievements)?profile.achievements:[],verified:profile.verified===true};
+      card={...(publicSnap?.exists?(publicSnap.data()||{}):{}),...freshCard};
+      try{await publishPublicPlayerCard(uid,profile,team);}catch(e){console.warn("Public card refresh pending rules:",e);}
+    }else if(publicSnap?.exists){
+      card=publicSnap.data()||{};
     }else{
       if(publicReadError)throw new Error("ما قدرناش نقراو البطاقة العامة. خاص صلاحيات قراءة publicPlayerCards فـ Firestore Rules.");
       throw new Error("بطاقة اللاعب مازال ما تنشراتش. خاص اللاعب يفتح بطاقته من حسابه أولاً.");
