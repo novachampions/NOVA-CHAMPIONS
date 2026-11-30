@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#09090b">
+<meta name="theme-color" content="#050607">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="NOVA CHAMPIONS">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/nova-champions-logo.png">
@@ -431,106 +431,170 @@ body.nova-chat-mode>main#app{width:100%;max-width:none;margin:0;padding:0;min-he
 .nova-notification-note{margin:14px 2px;color:#8298b5;font-size:11px;line-height:1.7}
 
 
-/* NOVA CHAMPIONS — BLACK & GOLD / NIGHT STADIUM VISUAL LAYER
-   Presentation-only overrides: existing markup, data and JavaScript are preserved. */
-:root{
-  color-scheme:dark;
-  --bg:#07090b;--panel:#101316;--gold:#d8b45a;--muted:#a9a59a;
-  --line:rgba(216,180,90,.22);--nova-gold-bright:#f0d58b;
-  --nova-gold-soft:rgba(216,180,90,.12);
+/* ===== NOVA CHAMPIONS — BLACK & GOLD NIGHT STADIUM (FINAL OVERRIDE) ===== */
+:root {
+  color-scheme: dark;
+  --bg:#050607 !important;
+  --panel:rgba(15,15,13,.94) !important;
+  --gold:#d8b45a !important;
+  --muted:#b8b2a2 !important;
+  --line:#514326 !important;
+  --nova-blue:#d8b45a !important;
+  --nova-violet:#8c6c32 !important;
+  --nova-text:#f5f0e3 !important;
 }
-html{background:#07090b}
-body{
-  position:relative;isolation:isolate;min-height:100vh;
+html { min-height:100%; background:#050607 !important; }
+body {
+  position:relative !important;
+  min-height:100vh !important;
+  isolation:isolate;
+  background:transparent !important;
+  color:#f5f0e3 !important;
+}
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
   background:
-    radial-gradient(ellipse at 50% 0%,rgba(33,48,48,.44),transparent 46%),
-    linear-gradient(180deg,#080d10 0%,#080b0d 48%,#07090b 100%);
-  color:#f5f1e7;
+    linear-gradient(180deg,rgba(2,4,5,.56),rgba(3,5,4,.78) 48%,rgba(2,4,3,.91)),
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAwIDEwMDAiPgo8ZGVmcz4KIDxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMwMzA2MDkiLz48c3RvcCBvZmZzZXQ9Ii42MiIgc3RvcC1jb2xvcj0iIzEwMTAwZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4MGEwOCIvPjwvbGluZWFyR3JhZGllbnQ+CiA8cmFkaWFsR3JhZGllbnQgaWQ9Imdsb3ciPjxzdG9wIHN0b3AtY29sb3I9IiNmN2Q3N2MiIHN0b3Atb3BhY2l0eT0iLjcyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjdkNzdjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJmaWVsZCIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMTcyNTFhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDUwYjA4Ii8+PC9saW5lYXJHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0ic3RhbmRzIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMyNzI1MWMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwODBhMGIiLz48L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+CjxyZWN0IHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjEwMDAiIGZpbGw9InVybCgjc2t5KSIvPgo8Y2lyY2xlIGN4PSIyNTAiIGN5PSIxNzAiIHI9IjI1MCIgZmlsbD0idXJsKCNnbG93KSIgb3BhY2l0eT0iLjQ4Ii8+CjxjaXJjbGUgY3g9IjEzNjAiIGN5PSIxNTUiIHI9IjI2MCIgZmlsbD0idXJsKCNnbG93KSIgb3BhY2l0eT0iLjQiLz4KPGcgZmlsbD0iI2ZmZjJjMiI+CiA8cGF0aCBkPSJNMTI1IDkwaDI2MHYxOEgxMjV6TTEzNCA2MmgyNDJ2MTRIMTM0ek0xNDUgNDBoMjIwdjEySDE0NXoiIG9wYWNpdHk9Ii44Ii8+CiA8cGF0aCBkPSJNMTQ1MCA2MGgyMHYzMDBoLTIwek0xMzAwIDc1aDMwMHYxNmgtMzAweiIgb3BhY2l0eT0iLjciLz4KPC9nPgo8ZyBmaWxsPSIjZmZmMGJiIiBvcGFjaXR5PSIuNjUiPgogPGNpcmNsZSBjeD0iMTQ1IiBjeT0iNjUiIHI9IjgiLz48Y2lyY2xlIGN4PSIxOTAiIGN5PSI2NSIgcj0iOCIvPjxjaXJjbGUgY3g9IjIzNSIgY3k9IjY1IiByPSI4Ii8+PGNpcmNsZSBjeD0iMjgwIiBjeT0iNjUiIHI9IjgiLz48Y2lyY2xlIGN4PSIzMjUiIGN5PSI2NSIgcj0iOCIvPgogPGNpcmNsZSBjeD0iMTMyNSIgY3k9IjgzIiByPSI4Ii8+PGNpcmNsZSBjeD0iMTM3MCIgY3k9IjgzIiByPSI4Ii8+PGNpcmNsZSBjeD0iMTQxNSIgY3k9IjgzIiByPSI4Ii8+PGNpcmNsZSBjeD0iMTQ2MCIgY3k9IjgzIiByPSI4Ii8+PGNpcmNsZSBjeD0iMTUwNSIgY3k9IjgzIiByPSI4Ii8+CjwvZz4KPHBhdGggZD0iTTAgMzMwIFE0MDAgMjUwIDgwMCAzMzAgUTEyMDAgMjUwIDE2MDAgMzMwIEwxNjAwIDY4MCBRODAwIDU2MCAwIDY4MFoiIGZpbGw9InVybCgjc3RhbmRzKSIvPgo8ZyBzdHJva2U9IiM2ZDVhMzIiIHN0cm9rZS1vcGFjaXR5PSIuNDIiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNSI+CiA8cGF0aCBkPSJNMCAzODUgUTQwMCAzMTAgODAwIDM4NSBRMTIwMCAzMTAgMTYwMCAzODUiLz4KIDxwYXRoIGQ9Ik0wIDQ0MCBRNDAwIDM2NSA4MDAgNDQwIFExMjAwIDM2NSAxNjAwIDQ0MCIvPgogPHBhdGggZD0iTTAgNDk1IFE0MDAgNDIwIDgwMCA0OTUgUTEyMDAgNDIwIDE2MDAgNDk1Ii8+CiA8cGF0aCBkPSJNMCA1NTAgUTQwMCA0NzUgODAwIDU1MCBRMTIwMCA0NzUgMTYwMCA1NTAiLz4KPC9nPgo8ZyBmaWxsPSIjZDdiZDc1IiBvcGFjaXR5PSIuMzQiPgogPHBhdGggZD0iTTAgMzUwaDE2MDB2OUgwek0wIDQwNWgxNjAwdjhIMHpNMCA0NjBoMTYwMHY4SDB6TTAgNTE1aDE2MDB2OEgweiIvPgo8L2c+CjxwYXRoIGQ9Ik0wIDY1MCBRODAwIDU2MCAxNjAwIDY1MCBMMTYwMCAxMDAwSDBaIiBmaWxsPSJ1cmwoI2ZpZWxkKSIvPgo8cGF0aCBkPSJNMCA3NjAgUTgwMCA2NjUgMTYwMCA3NjAiIHN0cm9rZT0iI2I5OWE1MiIgc3Ryb2tlLW9wYWNpdHk9Ii40MiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIi8+CjxwYXRoIGQ9Ik0wIDg2NSBRODAwIDc3MCAxNjAwIDg2NSIgc3Ryb2tlPSIjYjk5YTUyIiBzdHJva2Utb3BhY2l0eT0iLjI1IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiLz4KPHBhdGggZD0iTTgwMCA2MzB2MzcwTTUyMCA2NjB2MzQwTTEwODAgNjYwdjM0MCIgc3Ryb2tlPSIjZDdiZDc1IiBzdHJva2Utb3BhY2l0eT0iLjIiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPgo8cGF0aCBkPSJNMCAwaDE2MDB2MTAwMEgweiIgZmlsbD0iIzAyMDQwMyIgb3BhY2l0eT0iLjQ4Ii8+Cjwvc3ZnPg==") center center / cover no-repeat;
 }
-body:before{
-  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(ellipse 34% 25% at 4% 2%,rgba(232,220,174,.11),transparent 72%),
-    radial-gradient(ellipse 34% 25% at 96% 2%,rgba(232,220,174,.10),transparent 72%),
-    linear-gradient(180deg,transparent 0 47%,rgba(5,15,13,.28) 70%,rgba(3,8,7,.68) 100%),
-    repeating-linear-gradient(90deg,transparent 0 9.8%,rgba(216,180,90,.025) 10%,transparent 10.2% 20%);
-  opacity:.9;
+header {
+  background:linear-gradient(110deg,rgba(5,6,6,.96),rgba(35,29,16,.92),rgba(5,6,6,.96)) !important;
+  border-bottom:1px solid #a98742 !important;
+  box-shadow:0 10px 35px #0009,0 1px 18px #d8b45a18 !important;
 }
-body:after{
-  content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;z-index:-1;pointer-events:none;
-  background:
-    linear-gradient(180deg,transparent,rgba(9,25,19,.28)),
-    repeating-linear-gradient(90deg,transparent 0 24.8%,rgba(220,205,150,.045) 25%,transparent 25.2% 49.8%),
-    linear-gradient(0deg,rgba(12,27,20,.28),transparent);
-  clip-path:polygon(0 24%,100% 24%,100% 100%,0 100%);
-  opacity:.7;
+.logo,h1,h2,h3,.hero strong,.stat b,.match-score,.standings-head strong,
+.standings-table .points-cell,.team-link,.competition-subhead,
+.news-section-title,.nova-chat-brand h2 {
+  color:#e5c574 !important;
 }
-header{
-  background:linear-gradient(115deg,rgba(18,22,22,.96),rgba(7,9,10,.94));
-  border-bottom:1px solid rgba(216,180,90,.42);
-  box-shadow:0 12px 35px rgba(0,0,0,.28);
+header p,.muted,.small { color:#c1b9a7 !important; }
+nav {
+  background:rgba(7,8,7,.96) !important;
+  border-bottom:1px solid #6f582b !important;
+  backdrop-filter:blur(12px);
 }
-.logo,h1,h2,.hero strong,.stat b{color:var(--nova-gold-bright)}
-nav{
-  background:rgba(8,11,12,.94);
-  border-bottom:1px solid rgba(216,180,90,.18);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+nav button,.btn,.competition-tab,.site-menu-toggle,.site-menu-panel button {
+  background:linear-gradient(145deg,#211d14,#11110e) !important;
+  color:#e4c574 !important;
+  border:1px solid #80652f !important;
+  border-radius:11px !important;
 }
-nav button,.btn{
-  border-color:rgba(216,180,90,.42);
-  background:rgba(25,25,21,.88);color:#e6c979;
-  transition:background .18s ease,border-color .18s ease,transform .18s ease;
+nav button.active,.btn.primary,.competition-tab.active,
+.site-menu-toggle:active,.site-menu-panel button.active {
+  background:linear-gradient(120deg,#e3c16c,#a77b2e) !important;
+  color:#15120b !important;
+  border-color:#f0d98f !important;
+  box-shadow:0 5px 18px #d8b45a25 !important;
 }
-nav button.active,.btn.primary{
-  background:linear-gradient(135deg,#f0d58b,#c69a3d);
-  color:#17130a;border-color:#f0d58b;
-  box-shadow:0 4px 16px rgba(216,180,90,.16);
+main { background:transparent !important; }
+.hero,.standings-head,.nova-notifications-head {
+  background:linear-gradient(135deg,rgba(40,32,17,.94),rgba(12,13,11,.96)) !important;
+  border:1px solid #80652f !important;
+  box-shadow:0 12px 35px #0008,inset 0 0 24px #d8b45a08 !important;
 }
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
-  outline:2px solid #e7c76e;outline-offset:2px;
+.stat,.card,.form,.match-card,.standings-scroll,.stage-card,.admin-tile,
+.cup-round,.cup-tie,.home-result-card,.nova-notification-card,
+.nova-notification-empty {
+  background:rgba(13,14,12,.94) !important;
+  border-color:#514326 !important;
+  color:#f5f0e3 !important;
 }
-main{position:relative}
-.hero{
-  background:
-    radial-gradient(ellipse at 50% 0%,rgba(216,180,90,.13),transparent 68%),
-    linear-gradient(145deg,rgba(22,25,23,.96),rgba(10,13,13,.96));
-  border-color:rgba(216,180,90,.42);
-  box-shadow:0 14px 34px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.025);
+input,select,textarea,.nova-stage input,.nova-stage select {
+  background:#090a08 !important;
+  color:#f5f0e3 !important;
+  border-color:#65532f !important;
 }
-.stat,.card{
-  background:linear-gradient(145deg,rgba(20,23,22,.96),rgba(12,15,15,.96));
-  border-color:rgba(216,180,90,.19);
-  box-shadow:0 8px 22px rgba(0,0,0,.16);
+input:focus,select:focus,textarea:focus {
+  outline:2px solid #d8b45a55 !important;
+  border-color:#d8b45a !important;
 }
-.card h3,.stat b{color:#e6c979}
-input,select,textarea{
-  background:#0d1111!important;color:#f5f1e7!important;
-  border-color:rgba(216,180,90,.3)!important;
+label { color:#d4c9ae !important; }
+.pill,.news-category { background:linear-gradient(120deg,#e1c16d,#9e762e) !important;color:#17130a !important; }
+.standings-head { border-color:#80652f !important; }
+.standings-table th { color:#f0d995 !important;background:#282113 !important;border-bottom-color:#80652f !important; }
+.standings-table td { color:#eee8d9 !important;border-bottom-color:#393326 !important; }
+.standings-table tbody tr,.standings-table tbody tr:nth-child(even) { background:rgba(18,18,15,.97) !important; }
+.standings-table tbody tr:hover { background:#292417 !important; }
+.rank-badge.gold { background:linear-gradient(145deg,#f4d77e,#b88b32) !important;color:#211807 !important; }
+.team-mark { background:#292317 !important;border-color:#80652f !important;color:#e5c574 !important; }
+.standings-note { color:#c1b9a7 !important; }
+.standings-note i { background:#d8b45a !important; }
+.admin-tile,.admin-sidebar,.admin-mobile-bar {
+  background:linear-gradient(160deg,rgba(36,29,16,.97),rgba(10,11,9,.98)) !important;
+  border-color:#70592c !important;
 }
-a{color:#e5c56c}
-hr{border-color:rgba(216,180,90,.18)}
-/* Existing feature panels keep their layouts, with the approved palette. */
-.nova-notifications-head,.nova-notification-card,.nova-notification-empty,
-[class*="chat-"],[class*="live-room"],[class*="notification-card"]{
-  border-color:rgba(216,180,90,.25)!important;
+.admin-sidebar-brand b,.admin-mobile-bar b { color:#e5c574 !important; }
+.admin-sidebar-brand small,.admin-sidebar-footer small { color:#b8a77f !important; }
+.admin-sidebar-mark,.nova-orbit,.nova-avatar,.nova-chat-avatar {
+  background:linear-gradient(135deg,#e0c06b,#80602a) !important;color:#17130b !important;
+  box-shadow:0 0 20px #d8b45a22 !important;
 }
-.nova-notifications-head{
-  background:linear-gradient(130deg,rgba(35,30,19,.96),rgba(16,18,17,.96))!important;
+.admin-side-link { color:#e2d8c3 !important; }
+.admin-side-link:hover,.admin-side-link.active {
+  background:linear-gradient(110deg,#3a2e18,#1b1810) !important;
+  border-color:#9b7938 !important;color:#ffe5a0 !important;
 }
-.nova-notification-card,.nova-notification-empty{
-  background:rgba(15,18,17,.96)!important;
+.admin-note { background:#1c190f !important;border-inline-start-color:#d8b45a !important; }
+.nova-register {
+  border-color:#80652f !important;
+  background:radial-gradient(ellipse at 95% 0%,#d8b45a22,transparent 42%),linear-gradient(145deg,#211b10,#0b0c0a 70%,#17140d) !important;
 }
-.nova-notification-count,.nova-notification-state,
-.nova-notification-card.unread .nova-notification-state{
-  color:#e5c875!important;border-color:rgba(216,180,90,.42)!important;
+.nova-register:before { border-color:#d8b45a22 !important;box-shadow:0 0 0 18px #d8b45a0a,0 0 0 38px #d8b45a07 !important; }
+.nova-kicker,.nova-stage-label,.nova-player-card-id { color:#e5c574 !important; }
+.nova-progress-line { background:#3b321e !important; }
+.nova-progress-line span { background:linear-gradient(90deg,#d8b45a,#8c682d) !important; }
+.nova-steps span { color:#b8a77f !important;border-color:#514326 !important;background:#17150f !important; }
+.nova-steps span.active { color:#17130b !important;background:#d8b45a !important;border-color:#f0d98f !important; }
+.nova-stage input,.nova-stage select { background:#090a08 !important;border-color:#65532f !important; }
+.news-masthead,.news-lead,.news-card,.news-article {
+  background:#17150f !important;color:#f5f0e3 !important;border-color:#80652f !important;
 }
-.nova-notification-card.unread{
-  box-shadow:inset -3px 0 #d8b45a!important;
+.news-masthead h2,.news-lead h3,.news-card h3,.news-article h1 { color:#e5c574 !important; }
+.news-masthead p,.news-meta,.news-excerpt,.news-card p,.news-article-body { color:#d0c6ae !important; }
+.news-kicker { color:#e5c574 !important;background:transparent !important; }
+.news-rule { background:#a98742 !important;border-color:#a98742 !important; }
+.news-read { background:linear-gradient(120deg,#e1c16d,#9e762e) !important;color:#17130a !important;border-radius:9px !important; }
+.nova-chat-hero,.nova-chat-full-head,.nova-chat-compose,.nova-chat-full {
+  background:rgba(8,9,7,.98) !important;border-color:#514326 !important;
 }
-.home-result-score i{color:#e2c36e}
-@media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+.nova-chat-status,.nova-chat-back,.nova-chat-tab {
+  background:#19170f !important;border-color:#65532f !important;color:#e5c574 !important;
 }
+.nova-chat-tab.active { background:linear-gradient(120deg,#d8b45a,#8c682d) !important;color:#17130b !important; }
+.nova-chat-person,.nova-chat-bubble,.nova-notification-card {
+  background:rgba(19,18,14,.97) !important;border-color:#514326 !important;color:#f5f0e3 !important;
+}
+.nova-chat-bubble.mine { background:linear-gradient(135deg,#55401b,#302514) !important;border-color:#9b7938 !important; }
+.nova-chat-preview,.nova-chat-meta,.nova-chat-presence,.nova-notification-card p,
+.nova-notification-bottom small { color:#c1b9a7 !important; }
+.nova-chat-unread,.nova-nav-notification-badge { background:#d8b45a !important;color:#17130b !important; }
+.nova-notification-card.unread { border-color:#d8b45a !important;box-shadow:inset -3px 0 #d8b45a !important; }
+.nova-notification-state,.nova-notification-card.unread .nova-notification-state { color:#e5c574 !important; }
+.site-menu-panel { background:rgba(8,9,7,.98) !important;border-color:#65532f !important; }
+.site-current-page { color:#e5c574 !important; }
+.home-result-card { border-color:#80652f !important;background:linear-gradient(135deg,#211b10,#10110e) !important; }
+.home-result-top,.home-result-score i { color:#e5c574 !important; }
+.home-result-team { background:#0b0c09 !important;border-color:#514326 !important; }
+.home-result-name { color:#f5f0e3 !important; }
+.home-result-status { border-color:#80652f !important;background:#292113 !important;color:#e5c574 !important; }
+.nova-player-card {
+  --card-a:#e5c574 !important;--card-b:#8c682d !important;
+  border-color:#d8b45a88 !important;
+  background:radial-gradient(ellipse at 8% 100%,#8c682d30,transparent 42%),radial-gradient(circle at 90% 5%,#d8b45a22,transparent 38%),linear-gradient(125deg,#211b10,#080a08 72%) !important;
+}
+.nova-player-card.elite,.nova-player-card.legend { --card-a:#e5c574 !important;--card-b:#8c682d !important; }
+#musicToggle { background:linear-gradient(120deg,#e1c16d,#9e762e) !important;color:#17130a !important;border:1px solid #f0d98f !important; }
+#nova-splash-screen:after { color:#f1d17b !important;border-color:#d8b45a !important;background:#08090dcc !important; }
+footer { color:#b8b2a2 !important;background:rgba(4,5,4,.65) !important; }
+@media(max-width:520px) {
+  main { padding:12px; }
+  header { padding:18px 12px; }
+}
+/* ===== END BLACK & GOLD OVERRIDE ===== */
 
 </style></head>
 <body>
