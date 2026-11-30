@@ -506,6 +506,24 @@ auth.onAuthStateChanged(async user=>{
   stopNovaChatListeners();
   novaChatConversations=[];novaChatMessages=[];chatNotifications=[];novaChatOpenId="";novaChatCurrentPeer=null;
   currentUser=user; isAdmin=false;
+    // NOVA ANDROID PUSH TOKEN REGISTRATION
+  if(user && !user.isAnonymous && window.NovaAndroid){
+    const registerNovaPushToken = async () => {
+      try {
+        const token = window.NovaAndroid.getFcmToken();
+        if(token){
+          await cloud.collection("fcmTokens").doc(user.uid).set({
+            token: token,
+            platform: "android",
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+        }
+      } catch(e){
+        console.error("NOVA PUSH TOKEN ERROR:", e);
+      }
+    };
+    registerNovaPushToken();
+  }
   syncNovaPresence(user);
   subscribeUserNotifications();
   if(user&&!user.isAnonymous){
