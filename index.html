@@ -596,6 +596,43 @@ footer { color:#b8b2a2 !important;background:rgba(4,5,4,.65) !important; }
 }
 /* ===== END BLACK & GOLD OVERRIDE ===== */
 
+
+
+/* ===== NOVA CHAMPIONS / SIGNATURE VISUAL IDENTITY ===== */
+:root{--nova-gold:#f0cf78;--nova-gold-deep:#9c722b;--nova-ink:#050606;--nova-glass:rgba(10,12,11,.72)}
+html{background:#040605!important}
+body{background:transparent!important;overflow-x:hidden}
+body::before{background:
+ radial-gradient(ellipse at 50% 5%,rgba(218,178,88,.18),transparent 34%),
+ radial-gradient(ellipse at 0% 18%,rgba(239,218,161,.16),transparent 19%),
+ radial-gradient(ellipse at 100% 16%,rgba(239,218,161,.13),transparent 20%),
+ linear-gradient(180deg,rgba(1,3,3,.18) 0%,rgba(2,4,3,.38) 35%,rgba(2,4,3,.78) 75%,#030504 100%)!important;}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;background-image:radial-gradient(#f6d98b 0.7px,transparent .9px);background-size:38px 38px;mask-image:linear-gradient(to bottom,black,transparent 72%);animation:novaDust 28s linear infinite}
+@keyframes novaDust{to{background-position:180px 260px}}
+header{position:relative;overflow:hidden;background:linear-gradient(115deg,rgba(4,6,5,.92),rgba(43,33,15,.82),rgba(4,6,5,.94))!important;border-bottom:1px solid rgba(238,202,117,.72)!important;box-shadow:0 14px 45px #000b,inset 0 -1px 0 #f4d78b25!important}
+header:before{content:"";position:absolute;inset:-80% -20%;pointer-events:none;background:linear-gradient(105deg,transparent 42%,#f6df9b12 49%,#fff3c52b 50%,transparent 57%);transform:translateX(-55%);animation:novaSweep 9s ease-in-out infinite}
+@keyframes novaSweep{0%,35%{transform:translateX(-55%)}70%,100%{transform:translateX(55%)}}
+.logo{letter-spacing:5px!important;text-shadow:0 0 18px #e7c46a88!important}
+h1{font-size:clamp(25px,5vw,38px)!important;letter-spacing:1.8px;text-shadow:0 3px 22px #d8b45a55,0 0 2px #fff!important}
+nav{background:rgba(5,7,6,.82)!important;backdrop-filter:blur(18px) saturate(140%)!important;box-shadow:0 8px 28px #0008!important}
+nav button,.btn,.competition-tab,.site-menu-toggle,.site-menu-panel button{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease!important;box-shadow:inset 0 1px #ffffff0b,0 5px 16px #0005!important}
+nav button:hover,.btn:hover,.competition-tab:hover,.site-menu-panel button:hover{transform:translateY(-2px);border-color:#f0cf78!important;box-shadow:0 8px 24px #d8b45a28,inset 0 1px #fff2!important}
+main{position:relative;z-index:0}
+.hero,.standings-head,.nova-notifications-head{position:relative;overflow:hidden;background:linear-gradient(125deg,rgba(52,39,16,.83),rgba(7,10,9,.83) 58%,rgba(28,24,14,.86))!important;border:1px solid #b18b45!important;box-shadow:0 18px 45px #0009,inset 0 1px #fff2,inset 0 0 35px #d8b45a12!important;backdrop-filter:blur(13px)}
+.hero:after,.standings-head:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 25%,#f5d98b0b 48%,transparent 70%);transform:translateX(-100%);animation:novaGlint 8s ease-in-out infinite}
+@keyframes novaGlint{0%,45%{transform:translateX(-100%)}80%,100%{transform:translateX(100%)}}
+.card,.stat,.match-card,.stage-card,.cup-round,.cup-tie,.home-result-card,.nova-notification-card,.admin-tile,.form{backdrop-filter:blur(12px) saturate(125%)!important;box-shadow:0 12px 30px #0007,inset 0 1px #fff0!important;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important}
+.card:hover,.stat:hover,.match-card:hover,.stage-card:hover,.cup-tie:hover,.home-result-card:hover{transform:translateY(-3px);border-color:#a98742!important;box-shadow:0 16px 34px #0009,0 0 20px #d8b45a12!important}
+.btn.primary,.competition-tab.active{box-shadow:0 0 0 1px #f9e5a44a,0 0 22px #d8b45a44,inset 0 1px #fff8!important}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px #d8b45a18,0 0 18px #d8b45a20!important}
+hr{border-color:#80652f55!important}
+::selection{background:#d8b45a;color:#100d06}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+@media(max-width:600px){body::before{background-attachment:scroll!important;background-position:center top!important}header{padding-top:25px!important;padding-bottom:20px!important}.card,.stat,.match-card{backdrop-filter:blur(8px)!important}}
+
+
+/* Preserve the original stadium illustration beneath the cinematic lighting */
+body::before{background:linear-gradient(180deg,rgba(2,4,5,.18),rgba(2,4,3,.46) 48%,rgba(2,4,3,.82)),radial-gradient(ellipse at 50% 8%,rgba(239,204,117,.20),transparent 36%),url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAwIDEwMDAiPgo8ZGVmcz4KIDxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMwMzA2MDkiLz48c3RvcCBvZmZzZXQ9Ii42MiIgc3RvcC1jb2xvcj0iIzEwMTAwZCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA4MGEwOCIvPjwvbGluZWFyR3JhZGllbnQ+CiA8cmFkaWFsR3JhZGllbnQgaWQ9Imdsb3ciPjxzdG9wIHN0b3AtY29sb3I9IiNmN2Q3N2MiIHN0b3Atb3BhY2l0eT0iLjcyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjdkNzdjIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJmaWVsZCIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMTcyNTFhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDUwYjA4Ii8+PC9saW5lYXJHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0ic3RhbmRzIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMyNzI1MWMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwODBhMGIiLz48L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+CjxyZWN0IHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjEwMDAiIGZpbGw9InVybCgjc2t5KSIvPgo8Y2lyY2xlIGN4PSIyNTAiIGN5PSIxNzAiIHI9IjI1MCIgZmlsbD0idXJsKCNnbG93KSIgb3BhY2l0eT0iLjQ4Ii8+CjxjaXJjbGUgY3g9IjEzNjAiIGN5PSIxNTUiIHI9IjI2MCIgZmlsbD0idXJsKCNnbG93KSIgb3BhY2l0eT0iLjQiLz4KPGcgZmlsbD0iI2ZmZjJjMiI+CiA8cGF0aCBkPSJNMTI1IDkwaDI2MHYxOEgxMjV6TTEzNCA2MmgyNDJ2MTRIMTM0ek0xNDUgNDBoMjIwdjEySDE0NXoiIG9wYWNpdHk9Ii44Ii8+CiA8cGF0aCBkPSJNMTQ1MCA2MGgyMHYzMDBoLTIwek0xMzAwIDc1aDMwMHYxNmgtMzAweiIgb3BhY2l0eT0iLjciLz4KPC9nPgo8ZyBmaWxsPSIjZmZmMGJiIiBvcGFjaXR5PSIuNjUiPgogPGNpcmNsZSBjeD0iMTQ1IiBjeT0iNjUiIHI9IjgiLz48Y2lyY2xlIGN4PSIxOTAiIGN5PSI2NSIgcj0iOCIvPjxjaXJjbGUgY3g9IjIzNSIgY3k9IjY1IiByPSI4Ii8+PGNpcmNsZSBjeD0iMjgwIiBjeT0iNjUiIHI9IjgiLz48Y2lyY2xlIGN4PSIzMjUiIGN5PSI2NSIgcj0iOCIvPgogPGNpcmNsZSBjeD0iMTMyNSIgY3k9IjgzIiByPSI4Ii8+PGNpcmNsZSBjeD0iMTM3MCIgY3k9IjgzIiByPSI4Ii8+PGNpcmNsZSBjeD0iMTQxNSIgY3k9IjgzIiByPSI4Ii8+PGNpcmNsZSBjeD0iMTQ2MCIgY3k9IjgzIiByPSI4Ii8+PGNpcmNsZSBjeD0iMTUwNSIgY3k9IjgzIiByPSI4Ii8+CjwvZz4KPHBhdGggZD0iTTAgMzMwIFE0MDAgMjUwIDgwMCAzMzAgUTEyMDAgMjUwIDE2MDAgMzMwIEwxNjAwIDY4MCBRODAwIDU2MCAwIDY4MFoiIGZpbGw9InVybCgjc3RhbmRzKSIvPgo8ZyBzdHJva2U9IiM2ZDVhMzIiIHN0cm9rZS1vcGFjaXR5PSIuNDIiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNSI+CiA8cGF0aCBkPSJNMCAzODUgUTQwMCAzMTAgODAwIDM4NSBRMTIwMCAzMTAgMTYwMCAzODUiLz4KIDxwYXRoIGQ9Ik0wIDQ0MCBRNDAwIDM2NSA4MDAgNDQwIFExMjAwIDM2NSAxNjAwIDQ0MCIvPgogPHBhdGggZD0iTTAgNDk1IFE0MDAgNDIwIDgwMCA0OTUgUTEyMDAgNDIwIDE2MDAgNDk1Ii8+CiA8cGF0aCBkPSJNMCA1NTAgUTQwMCA0NzUgODAwIDU1MCBRMTIwMCA0NzUgMTYwMCA1NTAiLz4KPC9nPgo8ZyBmaWxsPSIjZDdiZDc1IiBvcGFjaXR5PSIuMzQiPgogPHBhdGggZD0iTTAgMzUwaDE2MDB2OUgwek0wIDQwNWgxNjAwdjhIMHpNMCA0NjBoMTYwMHY4SDB6TTAgNTE1aDE2MDB2OEgweiIvPgo8L2c+CjxwYXRoIGQ9Ik0wIDY1MCBRODAwIDU2MCAxNjAwIDY1MCBMMTYwMCAxMDAwSDBaIiBmaWxsPSJ1cmwoI2ZpZWxkKSIvPgo8cGF0aCBkPSJNMCA3NjAgUTgwMCA2NjUgMTYwMCA3NjAiIHN0cm9rZT0iI2I5OWE1MiIgc3Ryb2tlLW9wYWNpdHk9Ii40MiIgc3Ryb2tlLXdpZHRoPSIzIiBmaWxsPSJub25lIi8+CjxwYXRoIGQ9Ik0wIDg2NSBRODAwIDc3MCAxNjAwIDg2NSIgc3Ryb2tlPSIjYjk5YTUyIiBzdHJva2Utb3BhY2l0eT0iLjI1IiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiLz4KPHBhdGggZD0iTTgwMCA2MzB2MzcwTTUyMCA2NjB2MzQwTTEwODAgNjYwdjM0MCIgc3Ryb2tlPSIjZDdiZDc1IiBzdHJva2Utb3BhY2l0eT0iLjIiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPgo8cGF0aCBkPSJNMCAwaDE2MDB2MTAwMEgweiIgZmlsbD0iIzAyMDQwMyIgb3BhY2l0eT0iLjQ4Ii8+Cjwvc3ZnPg==") center center/cover fixed no-repeat!important;}
 </style></head>
 <body>
 <div id="nova-splash-screen" role="img" aria-label="NOVA CHAMPIONS BY HOUSSNI"></div>
