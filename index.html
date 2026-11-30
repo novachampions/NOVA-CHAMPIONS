@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070B16">
+<meta name="theme-color" content="#09090b">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="NOVA CHAMPIONS">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/nova-champions-logo.png">
@@ -429,6 +429,108 @@ body.nova-chat-mode>main#app{width:100%;max-width:none;margin:0;padding:0;min-he
 .nova-notification-bottom small{color:#8fa4c2;font-size:10px}
 .nova-notification-empty{padding:25px 14px;text-align:center;border:1px dashed #31547d;border-radius:14px;color:#a8b7d0;background:#101a2d}
 .nova-notification-note{margin:14px 2px;color:#8298b5;font-size:11px;line-height:1.7}
+
+
+/* NOVA CHAMPIONS — BLACK & GOLD / NIGHT STADIUM VISUAL LAYER
+   Presentation-only overrides: existing markup, data and JavaScript are preserved. */
+:root{
+  color-scheme:dark;
+  --bg:#07090b;--panel:#101316;--gold:#d8b45a;--muted:#a9a59a;
+  --line:rgba(216,180,90,.22);--nova-gold-bright:#f0d58b;
+  --nova-gold-soft:rgba(216,180,90,.12);
+}
+html{background:#07090b}
+body{
+  position:relative;isolation:isolate;min-height:100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(33,48,48,.44),transparent 46%),
+    linear-gradient(180deg,#080d10 0%,#080b0d 48%,#07090b 100%);
+  color:#f5f1e7;
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse 34% 25% at 4% 2%,rgba(232,220,174,.11),transparent 72%),
+    radial-gradient(ellipse 34% 25% at 96% 2%,rgba(232,220,174,.10),transparent 72%),
+    linear-gradient(180deg,transparent 0 47%,rgba(5,15,13,.28) 70%,rgba(3,8,7,.68) 100%),
+    repeating-linear-gradient(90deg,transparent 0 9.8%,rgba(216,180,90,.025) 10%,transparent 10.2% 20%);
+  opacity:.9;
+}
+body:after{
+  content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(180deg,transparent,rgba(9,25,19,.28)),
+    repeating-linear-gradient(90deg,transparent 0 24.8%,rgba(220,205,150,.045) 25%,transparent 25.2% 49.8%),
+    linear-gradient(0deg,rgba(12,27,20,.28),transparent);
+  clip-path:polygon(0 24%,100% 24%,100% 100%,0 100%);
+  opacity:.7;
+}
+header{
+  background:linear-gradient(115deg,rgba(18,22,22,.96),rgba(7,9,10,.94));
+  border-bottom:1px solid rgba(216,180,90,.42);
+  box-shadow:0 12px 35px rgba(0,0,0,.28);
+}
+.logo,h1,h2,.hero strong,.stat b{color:var(--nova-gold-bright)}
+nav{
+  background:rgba(8,11,12,.94);
+  border-bottom:1px solid rgba(216,180,90,.18);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+nav button,.btn{
+  border-color:rgba(216,180,90,.42);
+  background:rgba(25,25,21,.88);color:#e6c979;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+nav button.active,.btn.primary{
+  background:linear-gradient(135deg,#f0d58b,#c69a3d);
+  color:#17130a;border-color:#f0d58b;
+  box-shadow:0 4px 16px rgba(216,180,90,.16);
+}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid #e7c76e;outline-offset:2px;
+}
+main{position:relative}
+.hero{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(216,180,90,.13),transparent 68%),
+    linear-gradient(145deg,rgba(22,25,23,.96),rgba(10,13,13,.96));
+  border-color:rgba(216,180,90,.42);
+  box-shadow:0 14px 34px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.025);
+}
+.stat,.card{
+  background:linear-gradient(145deg,rgba(20,23,22,.96),rgba(12,15,15,.96));
+  border-color:rgba(216,180,90,.19);
+  box-shadow:0 8px 22px rgba(0,0,0,.16);
+}
+.card h3,.stat b{color:#e6c979}
+input,select,textarea{
+  background:#0d1111!important;color:#f5f1e7!important;
+  border-color:rgba(216,180,90,.3)!important;
+}
+a{color:#e5c56c}
+hr{border-color:rgba(216,180,90,.18)}
+/* Existing feature panels keep their layouts, with the approved palette. */
+.nova-notifications-head,.nova-notification-card,.nova-notification-empty,
+[class*="chat-"],[class*="live-room"],[class*="notification-card"]{
+  border-color:rgba(216,180,90,.25)!important;
+}
+.nova-notifications-head{
+  background:linear-gradient(130deg,rgba(35,30,19,.96),rgba(16,18,17,.96))!important;
+}
+.nova-notification-card,.nova-notification-empty{
+  background:rgba(15,18,17,.96)!important;
+}
+.nova-notification-count,.nova-notification-state,
+.nova-notification-card.unread .nova-notification-state{
+  color:#e5c875!important;border-color:rgba(216,180,90,.42)!important;
+}
+.nova-notification-card.unread{
+  box-shadow:inset -3px 0 #d8b45a!important;
+}
+.home-result-score i{color:#e2c36e}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
 
 </style></head>
 <body>
