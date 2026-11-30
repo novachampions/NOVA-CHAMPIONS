@@ -231,6 +231,7 @@ class MainActivity : ComponentActivity() {
         webView.loadUrl(
             "https://novachampions.github.io/NOVA-CHAMPIONS/"
         )
+        NovaPushManager.initialize(this)
     }
 
     private fun installAdNavigationHook() {
@@ -288,6 +289,22 @@ class MainActivity : ComponentActivity() {
                 if (visible) View.VISIBLE else View.GONE
         }
     }
+    fun onFcmTokenReady(token: String) {
+    runOnUiThread {
+        if (::webView.isInitialized) {
+            val encoded = org.json.JSONObject.quote(token)
+            webView.evaluateJavascript(
+                "window.novaOnFcmToken && window.novaOnFcmToken($encoded);",
+                null
+            )
+        }
+    }
+}
+
+fun getFcmToken(): String {
+    return getSharedPreferences("nova_push", MODE_PRIVATE)
+        .getString("fcm_token", "") ?: ""
+}
 
     private fun handleExternalLink(url: String): Boolean {
         val uri = Uri.parse(url)
