@@ -13,6 +13,7 @@ logging.basicConfig(
     format="%(asctime)s %(levelname)s: %(message)s"
 )
 
+
 def initialize_firebase():
     raw_key = os.environ.get("FIREBASE_SERVICE_ACCOUNT")
     if not raw_key:
@@ -32,6 +33,21 @@ db = initialize_firebase()
 
 def delivery_id(value):
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+
+def get_sender_name(sender_uid):
+    profile = (
+        db.collection("playerProfiles")
+        .document(sender_uid)
+        .get()
+    )
+
+    if profile.exists:
+        name = profile.to_dict().get("name")
+        if name:
+            return str(name)
+
+    return "NOVA CHAT"
 
 
 def send_to_user(uid, title, body, event_id, page="notifications"):
@@ -154,6 +170,8 @@ def send_chat_messages():
             if not sender or not body:
                 continue
 
+            sender_name = get_sender_name(sender)
+
             for recipient in members:
                 if recipient == sender:
                     continue
@@ -168,7 +186,7 @@ def send_chat_messages():
 
                 send_to_user(
                     uid=recipient,
-                    title="NOVA CHAT",
+                    title=sender_name,
                     body=str(body)[:180],
                     event_id=event_id,
                     page="chat"
@@ -179,4 +197,4 @@ if __name__ == "__main__":
     logging.info("NOVA CHAMPIONS push sender started")
     send_announcements()
     send_chat_messages()
-    logging.info("Push sender finished")
+    logging.info("NOVA CHAMPIONS push sender finished")
