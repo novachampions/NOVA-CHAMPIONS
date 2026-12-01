@@ -2146,7 +2146,7 @@ if(page==="table"){
       <div class="admin-note">${t("demo")} ${syncError?" • "+esc(syncError):""}</div>
       <div class="grid admin-section"><button class="btn primary" onclick="adminNavigate('admin-leagues')">${t("openLeagues")}</button><button class="btn primary" onclick="adminNavigate('admin-matches')">${t("openMatches")}</button></div>
     </section>
-    <section class="admin-panel" id="admin-leagues"><h2>${t("manageLeagues")}</h2>${db.leagues.length?db.leagues.map(x=>`<div class="card"><div class="row"><div><b>${esc(x.name)}</b><div class="muted">${esc(x.season)} • ${(x.teams||[]).length} ${t("teams")} • ${x.mode==="cup"?t("cupMode"):x.mode==="champions"?t("championsMode"):t("leagueMode")}</div></div><span class="pill">${(x.teams||[]).length}</span></div><div class="admin-actions"><button class="btn sm" onclick="editLeague('${String(x.id)}')">${t("edit")}</button><button class="btn danger sm" onclick="deleteLeague('${String(x.id)}')">${t("delete")}</button><button class="btn sm" onclick="selected='${String(x.id)}';go('table')">${t("table")}</button></div></div>`).join(""):`<p class="muted">${t("noAdminLeagues")}</p>`}</section>
+    <section class="admin-panel" id="admin-leagues"><h2>${t("manageLeagues")}</h2>${leagueCreateForm()}<div class="admin-existing-leagues"><h3>البطولات المنشأة</h3>${db.leagues.length?db.leagues.map(x=>`<div class="card"><div class="row"><div><b>${esc(x.name)}</b><div class="muted">${esc(x.season)} • ${(x.teams||[]).length} ${t("teams")} • ${x.mode==="cup"?t("cupMode"):x.mode==="champions"?t("championsMode"):t("leagueMode")}</div></div><span class="pill">${(x.teams||[]).length}</span></div><div class="admin-actions"><button class="btn sm" onclick="editLeague('${String(x.id)}')">${t("edit")}</button><button class="btn danger sm" onclick="deleteLeague('${String(x.id)}')">${t("delete")}</button><button class="btn sm" onclick="selected='${String(x.id)}';go('table')">${t("table")}</button></div></div>`).join(""):`<p class="muted">${t("noAdminLeagues")}</p>`}</div></section>
     <div class="admin-panel" id="admin-teams">${adminTeamsManager()}</div>
     <section class="admin-panel" id="admin-player-teams"><h2>فرق اللاعبين المسجلين</h2><div id="playerTeamsAdminList"><p class="muted">جاري تحميل الفرق...</p></div></section>
     <div class="admin-panel" id="admin-news">${adminNewsManager()}</div>
@@ -2868,7 +2868,11 @@ async function loadPlayerTeams(){
     return;
   }
 
-  box.innerHTML='<p class="muted">جاري تحميل فرق اللاعبين...</p>';
+  const gameName=NOVA_GAMES[gameId]||gameId;
+  box.innerHTML=`<div style="padding:10px;margin-bottom:8px;border-radius:10px;background:rgba(255,255,255,.04)">
+    <b>🎮 فرق لعبة ${esc(gameName)} فقط</b>
+    <div class="muted">جاري تحميل الفرق المسجلة فهاد اللعبة...</div>
+  </div>`;
 
   try{
     const [teamsSnap,profilesSnap]=await Promise.all([
@@ -2879,22 +2883,29 @@ async function loadPlayerTeams(){
     const profiles={};
     profilesSnap.docs.forEach(doc=>{profiles[doc.id]=doc.data()||{};});
 
+    // Only include teams whose saved gameIds contain the currently selected game.
     const teams=teamsSnap.docs
       .map(doc=>({docId:doc.id,data:doc.data()||{}}))
-      .filter(item=>novaGameIds(item.data).includes(gameId));
+      .filter(item=>novaGameIds(item.data).includes(gameId))
+      .filter(item=>String(item.data.name||"").trim());
 
-    if(!teams.length){
-      box.innerHTML='<p class="muted">ما كاين حتى لاعب مسجل فهاد اللعبة حالياً</p>';
+    const uniqueTeams=[...new Map(teams.map(item=>[String(item.data.name).trim().toLowerCase(),item])).values()];
+
+    if(!uniqueTeams.length){
+      box.innerHTML=`<div style="padding:10px"><b>🎮 ${esc(gameName)}</b><p class="muted">ما كاين حتى فريق مسجل فـ ${esc(gameName)} حالياً.</p></div>`;
       return;
     }
 
-    box.innerHTML=teams.map(item=>{
+    box.innerHTML=`<div style="padding:10px;margin-bottom:8px;border-radius:10px;background:rgba(255,255,255,.04)">
+      <b>🎮 فرق ${esc(gameName)} فقط</b>
+      <div class="muted">${uniqueTeams.length} فريق متاح للاختيار</div>
+    </div>`+uniqueTeams.map(item=>{
       const team=item.data;
       const owner=profiles[team.ownerUid||item.docId]||{};
       return `<label style="display:block;padding:10px;border-bottom:1px solid #263753">
         <input class="league-team-choice" type="checkbox" value="${esc(team.name||"")}" style="width:auto;margin-inline-end:8px">
         <b>${esc(team.name||"فريق بدون اسم")}</b>
-        <div class="muted">اللاعب: ${esc(owner.name||"غير معروف")} • التقييم: ${Number(team.overall)||0}</div>
+        <div class="muted">اللعبة: ${esc(gameName)} • اللاعب: ${esc(owner.name||"غير معروف")} • التقييم: ${Number(team.overall)||0}</div>
       </label>`;
     }).join("");
   }catch(e){
