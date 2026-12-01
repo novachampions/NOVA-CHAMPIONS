@@ -1718,7 +1718,9 @@ async function teamProfileView(){
   
   const image=team.imageUrl||playerTeam.logoUrl||"";
   const players=team.players||[];
-const whatsappDigits=String(team.whatsapp||"").replace(/\D/g,"");
+// Preferir رقم WhatsApp المسجل في ملف صاحب الفريق، مع الاحتفاظ برقم الفريق كخيار احتياطي.
+const whatsappSource=owner.phone||team.whatsapp||playerTeam.whatsapp||"";
+const whatsappDigits=String(whatsappSource).replace(/\D/g,"");
 const whatsappUrl=whatsappDigits?`https://wa.me/${whatsappDigits}?text=${encodeURIComponent("السلام عليكم، تواصلت معك عبر NOVA CHAMPIONS بخصوص فريقك " + name)}`:"";
 const formation=playerTeam.formation||team.formation||"4-3-3";
   const formationParts=formation.split("-");
