@@ -1718,6 +1718,8 @@ async function teamProfileView(){
   
   const image=team.imageUrl||playerTeam.logoUrl||"";
   const players=team.players||[];
+const whatsappDigits=String(team.whatsapp||"").replace(/\D/g,"");
+const whatsappUrl=whatsappDigits?`https://wa.me/${whatsappDigits}?text=${encodeURIComponent("السلام عليكم، تواصلت معك عبر NOVA CHAMPIONS بخصوص فريقك " + name)}`:"";
 const formation=playerTeam.formation||team.formation||"4-3-3";
   const formationParts=formation.split("-");
 const defenders=Number(formationParts[0])||4;
@@ -1764,6 +1766,7 @@ ${lineupRows.map((row,rowIndex)=>Array.from({length:row.count},(_,i)=>`
     </div>
     ${players.length?`<h3>لائحة اللاعبين</h3><div class="card">${players.map((p,i)=>`<div class="row"><span>${i+1}. ${esc(p)}</span></div>`).join("")}</div>`:""}
     ${ownerUid?`<button class="btn primary" style="display:block;width:100%;margin-top:14px" onclick="messageTeamOwner('${esc(ownerUid)}')">✉️ مراسلة صاحب الفريق عبر NOVA CHAT</button>`:`<p class="muted">يمكنك التواصل مع صاحب الفريق عبر NOVA CHAT عند توفر ملفه.</p>`}
+    ${whatsappUrl?`<a class="btn" href="${whatsappUrl}" target="_blank" rel="noopener noreferrer" style="display:block;width:100%;margin-top:10px;background:#25D366;color:#fff;text-align:center;text-decoration:none">🟢 مراسلة صاحب الفريق عبر WhatsApp</a>`:`<p class="muted" style="margin-top:10px">رقم WhatsApp غير متوفر حالياً لهذا الفريق.</p>`}
   </section>`;
 }
   
