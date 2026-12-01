@@ -2107,7 +2107,7 @@ const leagueCards=db.leagues.map(x=>{
 }).join("");
 el.innerHTML=`<div class="nova-page-heading"><div><span class="nova-eyebrow">NOVA CHAMPIONS · COMPETITIONS</span><h2>${t("competitions")}</h2><p>${lang==="ar"?"تابع البطولات والفرق والمواجهات من مكان واحد":"Explore tournaments, teams and match activity"}</p></div><div class="nova-heading-count"><b>${db.leagues.length}</b><span>${t("competitions")}</span></div></div>
 <div class="nova-competition-grid">${leagueCards||`<div class="nova-empty-state"><div>🏆</div><h3>${t("noLeagues")}</h3><p>${lang==="ar"?"البطولات الجديدة غادي تبان هنا منين يتم إنشاؤها.":"New competitions will appear here once created."}</p></div>`}</div>
-${old_form}`;
+${isAdmin ? leagueCreateForm() : ''}`;
 }
 if(page==="matches"){el.innerHTML=matchesView(l)}
 if(page==="table"){
@@ -2404,6 +2404,65 @@ async function login(){
   try {await auth.signInWithEmailAndPassword(email,password);}
   catch(e){err.textContent=e.code==="auth/invalid-credential"?t("badLogin"):(e.message||t("badLogin"));}
 }
+
+function leagueCreateForm(){
+  return `<section class="form nova-create-competition">
+    <h3>🏆 ${t("createLeague")}</h3>
+    <label>${t("leagueName")}</label>
+    <input id="lname" type="text" maxlength="80" placeholder="${t("leagueName")}">
+    <label>${t("season")}</label>
+    <input id="season" type="text" maxlength="50" placeholder="${t("season")}">
+
+    <label>اللعبة</label>
+    <select id="leagueGame" onchange="loadPlayerTeams()">
+      <option value="">اختار اللعبة</option>
+      <option value="fc_mobile">EA SPORTS FC Mobile</option>
+      <option value="efootball">eFootball</option>
+      <option value="fc27">EA SPORTS FC 27</option>
+    </select>
+
+    <label>${t("competitionType")}</label>
+    <select id="competitionType">
+      <option value="league">${t("leagueMode")}</option>
+      <option value="cup">${t("cupMode")}</option>
+      <option value="champions">${t("championsMode")}</option>
+    </select>
+
+    <label>${t("cupFormat")}</label>
+    <select id="cupFormat">
+      <option value="single">${t("singleMatch")}</option>
+      <option value="homeAway">${t("homeAway")}</option>
+    </select>
+
+    <div class="grid">
+      <div>
+        <label>${t("directQualifiers")}</label>
+        <input id="champDirect" type="number" min="0" step="1" value="8">
+      </div>
+      <div>
+        <label>${t("playoffTeams")}</label>
+        <input id="champPlayoff" type="number" min="0" step="2" value="8">
+      </div>
+    </div>
+    <label>${t("playoffFormat")}</label>
+    <select id="champPlayoffFormat">
+      <option value="single">${t("singleMatch")}</option>
+      <option value="homeAway">${t("homeAway")}</option>
+    </select>
+    <label>${t("knockoutFormat")}</label>
+    <select id="champKnockoutFormat">
+      <option value="single">${t("singleMatch")}</option>
+      <option value="homeAway">${t("homeAway")}</option>
+    </select>
+
+    <label>اختار الفرق المشاركة</label>
+    <div id="leagueTeamChoices" class="card">
+      <p class="muted">اختار اللعبة أولاً باش تظهر فرق اللاعبين</p>
+    </div>
+    <button class="btn primary" type="button" onclick="addLeague()">${t("createLeague")}</button>
+  </section>`;
+}
+
 function addLeague(){
   if(!isAdmin)return;
 
